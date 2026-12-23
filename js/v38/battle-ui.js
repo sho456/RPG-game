@@ -18,7 +18,7 @@ app.classList.add('v38');
 /* ==================== 1. 画面の寸法 ==================== */
 /* 上の帯の下端・下の帯の上端・コマンド欄の高さ（画面 px） */
 function geo(){const st=stage(),sh=st?st.offsetHeight:innerHeight,hd=$('#bt22 .b22hd');let top=96;if(hd&&hd.offsetParent)top=hd.offsetTop+hd.offsetHeight;
- const bb=$('#bbar'),bar=bb&&bb.offsetParent?Math.max(44,sh-bb.offsetTop):52,pan=Math.round(clamp(sh*.46,318,430));
+ const bb=$('#bbar'),bar=bb&&bb.offsetParent?Math.max(44,sh-bb.offsetTop):52,pan=Math.round(clamp(sh*.46,336,430));
  const fullBot=sh-bar-6,inTop=top+4,inBot=sh-pan-6,bh=Math.max(150,Math.min(fullBot-top-8,inBot-inTop)),cf=(top+fullBot)/2,ci=(inTop+inBot)/2;
  return{sh,top,bar,pan,bandTop:cf-bh/2,bandBot:cf+bh/2,slide:Math.max(0,Math.round(cf-ci))};}
 let GEO=null;

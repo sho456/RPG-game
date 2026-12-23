@@ -21,6 +21,7 @@
   画面名：`home home-sheet td-map td-prep cb-battle unit unit-detail unit-sheet board board-sel board-up board-up-lock equip-info smith growth inv zukan`。
   `SCROLL=1` で下の欄を最後までスクロールした画面（`_2.png`）も撮る。
   画像は scratchpad に出し、必要な部分だけ切り抜いて見る（PIL で crop / 横並び）。スクショは 1 枚ずつより、まとめて 1 枚に並べると安い。
+- **導線**：`node tools/flow.js <出力dir> [幅x高さ]`（実際のタップでタイトル→戦闘→撤退→全タブ→つづける。smoke はタイトルを通らないので、必ずこれも回す）。
 - **壊れていないか**：`node tools/smoke.js --quick`（タイトル→ホーム→各ボタン→全ステージの WAVE の確認→出撃準備と出撃（旧戦闘で技を選び AUTO）→仲間画面→図鑑。エラー 0 が合格）。戦闘を触ったら `--fx`（旧戦闘を AUTO で結果まで）も。長いので `run_in_background` で回して、その間に他の作業をする。サーバーのポートが 8765 以外なら `--url`。
 
 ## 2. 画面 → 正本のファイル
@@ -40,11 +41,12 @@
 | タイトル（タップで開始） | `js/v38/menu.js`（`titleTap`） | `css/ui/font.css` |
 | 戦闘の数値データ（武器種・技・LP など。TD が武器種を読む） | `js/rs/data.js`（`RSD`）・`js/rs/core.js`（`RSC`：能力値・習得・セーブ）。技・術は 1 人 4 つ（data.js の末尾で 6→4 に統合）。陣形は立ち位置だけ | — |
 | 文字のフォント（全画面で統一） | 本文＝M PLUS 1p、コマンド（ボタン・技名・名前・見出し・タブ）＝Kaisei Tokumin（`css/ui/font.css` の `--cmd`）。キャンバスの数字・英字は各画面のコード | `css/ui/font.css` |
+| 敵の行動の予告・ダメージの見積もり・HP の帯・WAVE の印 | `js/battle/foresee.js`（`FORE`） | `css/ui/battle-fore.css` |
 | 用語・耐性 | `js/data/terms.js`（`TERMS`） | — |
 | 強化メニュー（経験値のストック・レベルアップ・旧酒場の統合） | `js/ui/growth.js`（`GROW`） | `css/ui/growth.css` |
 | 版表示・お知らせ | `js/v38/menu.js`（`VER` `NEWS`） | — |
 | **戦闘**（ver0.63 で ver0.49 のロマサガRS風の戦闘に戻した。強化・弱体のアイコン `js/ui/battle-status.js`・星臨と奥義のカットイン `js/battle/showcase.js`・2D-HD と注目画面 `js/battle/hd2d.js`。入口＝ホームの「出撃」→章のステージ→出撃準備（4 人）） | ステージの WAVE の進行・結果・背景 `js/battle/stage.js`（`STG`）。戦闘そのものは旧の上書きの連鎖（`startBattle` `doAction` `hit` `end` … `python3 tools/codemap.py 関数名` で正本を引く。主に `js/rs/battle.js`・`js/rs/ui.js`・`js/v38/battle-ui.js`・`js/battle/*`・`js/ui/battle-pop.js`・`js/v20-battle.js`・`js/v24.js`・`js/v25.js`）。技・術・アビリティ・陣形は `js/rs/data.js`・`js/rs/core.js`（ver0.49 の版）。セレスだけ今のコマ送りと演出 `js/battle/celes.js`（`CEL`。`V19.dr` で TDA、doAction/hit/awaken で TDFX・FXC・FXU）。章の地図/出撃準備/会話/精算 `js/td/menu.js`（`TDM`）・章とステージ `js/td/stages.js` | `css/v24.css` `css/v25.css` `css/battle.css` `css/ui/battle-*.css` `css/ui/damage.css`（地図と出撃準備は `css/ui/td.css`） |
-| **ホーム**（ver0.52。「出撃」が主役・下のタブ 4 つ・≡ のシート） | `js/ui/home.js`（`HOME`。v22 の townMenu の重ね表示 .h22 を置き換え。背景の街の絵は v22 drawHome のまま） | `css/ui/home.css` |
+| **ホーム**（「出撃」が主役・下のタブ 5 つ（全画面で共通の `HOME.nav`）・≡ のシート） | `js/ui/home.js`（`HOME`。v22 の townMenu の重ね表示 .h22 を置き換え。背景の街の絵は v22 drawHome のまま） | `css/ui/home.css` |
 | **仲間**（ver0.52。一覧＋1 人の詳細で Lv・技の練達・装備・星盤をまとめる。ver0.60 からコマンド戦闘の能力） | `js/ui/unit.js`（`UNIT.open(id, 戻り先)`）。能力は本編の `stats(id)`、奥義の位階は `TDD.hero(...).ult` | `css/ui/unit.css` |
 | **仲間のコマ送り・エフェクト**（ver0.59。まずセレス。コマンド戦闘でもそのまま使う） | 状態→アニメ・再生ロック・表示用の向き・整数倍の描画・焼き込み fx 層 `js/td/uanim.js`（`TDA`。u.actK/actT/hitT/awT/mv を見る）。光と粒の共通部品 `js/td/fxkit.js`（`FXK`）。セレスの通常攻撃・技 `js/td/fx-celes.js`（`FXC`）、星臨・奥義 `js/td/fx-celes-ult.js`（`FXU`）。素材：原画 `assets_src/pixel-art/celes-hd/src/master/`（PixelLab のシートは `pl/`）→ `import_pl.py` → `assets_src/chars/celes/` → `python3 tools/spx_import.py build celes`（パック `celes_hd`・`celes_hd_fx`） | — |
 | デザイントークン（新しい画面はこれ以外の色・角・影を使わない） | — | `css/ui/tokens.css` |
@@ -54,6 +56,7 @@
 **ver0.65（2026-11-26）**：並びを左右の縦一列に（味方 `js/v38/battle-ui.js` の placeHeroes・敵 `js/v23.js` の ANC）。強化・弱体のアイコンとタブ `js/ui/battle-status.js`（`BST`）。星臨・奥義のカットイン `js/battle/showcase.js`（`SHOW`。奥義は `js/rs/battle.js` の heroExec から）。難易度はステージごとの敵 Lv の増減 `STG.TUNE`・ボスの倍率 `TUNEB`。計測 `node tools/stage_sim.js [--runs 2] [ステージ…]`（推奨 Lv・その章までの 4 人・レア装備で AUTO）。AUTO の全力は `AM='f'`（ver17.js）。
 **ver0.66（2026-11-26）**：2D-HD の戦闘画面と注目画面 `js/battle/hd2d.js`（`HD`。`css/ui/battle-hd.css`）：背景の被写界深度・霧・床の光・光の粒・周辺減光（`ver19.js drawBattle` の差し込み口 `V19.pre` `V19.post`）、奥ほど小さい斜めの縦一列（placeHeroes の `DZ`・v23 の ANC と scM）、味方の技・術・奥義と星臨の間は行動する味方と相手だけ写し、二人を中央に寄せて（`gather`/`scatter`）カメラが大きく寄る（`V19.vis`・`#app.fc66`）。行動ごとの区切りは `js/rs/battle.js` の行動の列の待ち。強化・弱体のアイコンはコマンド欄の顔の横と上の敵の欄（`BST`）。上の敵の欄をコンパクトに。敵の行動中は狙いの輪を出さない（v22 reticle）。セレスの顔・立ち絵・図鑑（ZIMG と動く絵 ZVIEW）・編成・カットイン（星臨は aw_idle）は celes_hd のコマ（`SPX.unitCv`・`face`・`art`・`ZVIEW`・`V19.art` を包む）。強化・弱体のタップはそのキャラだけの一覧。
 **ver0.67（2026-11-27）**：演出専用画面は奥義と星臨だけ（`HD` の run：暗転 `#fcbk`→寄せ→カメラ→数字を見せ切って消す→暗転で戻る）。セレスの技・術の演出 `js/battle/fx-celes-rs.js`（`CFX`：刻の矢・遅延の砂・クロノスロウ・加速の刻。時間割 `DEF[id].imp` で数字を待つ。TD の FXC の cast は使わない）。星臨のカットインの一枚絵 `img/cutin/celes_aw.png`（`SHOW` の `CUT`）。
+**ver0.68（2026-12-23）**：①戦闘の先読み `js/battle/foresee.js`（`FORE`。`css/ui/battle-fore.css`）：コマンド入力の前に敵の行動を決めて `e._pl` に積み（実行は engine.js の enemyTurn・狙いは rs/battle.js の pickHero）、敵の横の札で予告。指した技と決定済みの仲間の技で減る HP を敵の帯に重ねる（`est`）。WAVE の印・行動中の HP の帯。②コマンド欄に 4 人の顔（`js/rs/ui.js` の `team`。✓ のタップでその人まで戻る）と技の対象の点。③下のタブを全画面で共通に（`HOME.nav`・`data-nav`）。④出撃準備：おまかせ編成 `TDM.bestDeck`・弱点を突ける属性の印。⑤結果の窓：強化（`GROW.openFor`）・もう一度（すぐ再出撃）・次へ。⑥修正：タイトルの「はじめから／つづきから」が例外で動かない・撤退が効かない（`STG.quit`）・古い説明。
 **次の作業**：セレス以外の仲間を今のコマ送りにするなら `js/battle/celes.js` の `ID` を広げる（TDA の素材が要る）。旧戦闘の演出の知見はスキル `rs-battle-flow` `rs-battle-fx` `rpg-hero-motion`。
 旧コードの整理の道具：`node tools/smoke.js --cov cov.json`（一度も呼ばれなかった関数）→ `python3 tools/deadcode.py cov.json`（ファイルごとの候補）・`python3 tools/prune.py cov.json [--apply]`（名前でも参照されない宣言を消す）。smoke が通らない画面の関数も 0 回になるので、消す前に画面で確かめる。
 現在地は上の ver0.63 の行。コマンド戦闘（ver0.60〜0.62）の設計は git の履歴（docs/CB-DESIGN.md）。

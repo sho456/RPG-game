@@ -296,7 +296,9 @@ function itemMenu(u,back,res){const I=G.items,dead=B.heroes.some(h=>!h.alive);
 /* ===== 敵 ===== */
 function pickHero(){}/* 未使用：js/rs/battle.js が置き換え */
 async function enemyTurn(e){
- e.turn++;let sk;const ai=ED[e.kind].ai,pick=a=>{let r=Math.random();for(const[k,w]of a){if((r-=w)<0)return k;}return a[0][0];};
+ /* ver0.68：コマンド入力の前に決めた行動（e._pl。js/battle/foresee.js）があれば、その技と狙いを使う */
+ const P=(e._pl||[]).shift()||null;e._pt=P&&P.t!=null?P.t:null;
+ e.turn++;let sk;const ai=ED[e.kind].ai,pick=a=>{if(P&&P.a&&EA[P.a])return P.a;let r=Math.random();for(const[k,w]of a){if((r-=w)<0)return k;}return a[0][0];};
  if(ai){
   if(e.charging){sk=Object.assign({},EA[ai.charge]);if(sk.pow)sk.pow*=.85;e.charging=false;}
   else if(!e.summoned&&ai.summon&&e.hp<e.mhp/2){e.summoned=true;log(`${e.name}が<b>眷属を呼び出した</b>！`);
@@ -307,7 +309,7 @@ async function enemyTurn(e){
  e.tox=10;log(`${e.name}の${sk.n}！`);refresh();await wait(260);
  let ts;
  if(sk.t==='all'){const g=gald();if(g&&g.alive&&g.aw){ts=[g];pop(g,'肩代わり','#ffe27a',true);log(`${e.name}の${sk.n}！ ――<b>ガルドが全てを受け止める</b>`);}else ts=aliveH();}
- else ts=[pickHero()];
+ else ts=[pickHero(e)];
  if(sk===EA.roar)B.shake=16;
  /* ver0.46：敵の全体攻撃も全員へ同時に当てる */
  if(ts.length>1){let first=true;for(const t of ts){await hit(e,t,Object.assign({},sk,first?{_simLead:1}:{_sim:1}));first=false;}await wait(260);}

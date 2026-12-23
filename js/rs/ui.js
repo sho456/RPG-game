@@ -47,9 +47,14 @@ function chips(u){const hp=Math.max(0,u.hp),dy=X.dying(u);
  return`<div class="c38s"><span class="hp${dy?' dy':''}"><em>HP</em><b>${hp}</b><small>/${u.mhp}</small><i style="--r:${(hp/u.mhp*100).toFixed(1)}%"></i></span>
   <span class="lp"><em>LP</em><b>${u.lp}</b><small>/${u.lpMax}</small></span>
   <span class="bp"><em>BP</em><b>${DEV()?'∞':u.sp}</b><small>/${u.bpMax}</small><u>+${X.bpReg(u)}</u></span></div>`;}
+/* 4 人の顔（ver0.68）：今の人は大きく・決めた人は ✓（タップでその人まで戻る）・HP と星臨の帯・敵に狙われていれば赤い印 */
+function team(u){const L=B.heroes.filter(h=>h.alive),done=B.rs&&B.rs.cmds||new Map();return`<div class="tm68">${B.heroes.map((h,i)=>{const r=Math.max(0,h.hp/h.mhp*100),am=h.alive&&typeof FORE!=='undefined'?FORE.aimed(i):{n:0},ok=h!==u&&done.has(h),st=!h.alive?'気絶':ok?'決定済み。タップで選び直す':h===u?'選択中':'';
+  return`<button data-h68="${ok?L.indexOf(h):-1}" class="${h===u?'on fc':''}${ok?' ok':''}${h.alive?'':' ng'}${r<=30?' low':''}" style="--r:${r.toFixed(0)}%;--g:${h.aw?100:Math.min(100,h.ag||0)}%" aria-label="${esc(h.name)} HP${h.hp} ${st}"><img src="${face(h.id,h.aw)}" alt=""><i></i><s${h.aw||h.ag>=100?' class="f"':''}></s>${am.n||am.big?`<em class="${am.big?'big':''}">${am.n>1?am.n:''}</em>`:''}</button>`;}).join('')}</div>`;}
+/* 技の対象：点 1 つ＝1 体・点 3 つ＝全体（緑＝味方） */
+const scope=s=>{if(!s||s.k==='item')return'';const al=s.t==='all'||s.k==='healAll'||s.k==='reviveAll'||(s.fx20||[]).some(f=>f.on==='allies'),fr=s.t==='ally'||s.t==='self'||/heal|revive/i.test(s.k||'')||s.k==='sup20';return`<span class="sc68${fr?' fr':''}" title="${fr?'味方':'敵'}${al?'全体':'1体'}">${al?'<i></i><i></i><i></i>':'<i></i>'}</span>`;};
 chooseRoot=function(u,ctx={}){const idx=ctx.idx||0,tot=ctx.n||1;
  return new Promise(res0=>{let sub=null,lock=false,R=[];const dev=DEV();
-  const res=v=>{B.res=null;B.pick=null;try{bbar(true);}catch(e){}res0(v);};
+  const res=v=>{B.res=null;B.pick=null;B.sel22=null;try{bbar(true);}catch(e){}res0(v);};
   const fin=(sk,t)=>{LASTA[u.id]={sk};SFX.sel();
    res(t?{sk,t}:{sk});};
   /* 指の位置：この戦闘でそのキャラが最後に選んだコマンド（なければ先頭） */
@@ -57,7 +62,7 @@ chooseRoot=function(u,ctx={}){const idx=ctx.idx||0,tot=ctx.n||1;
   const pkOf=()=>{if(sub)return-1;const la=LASTA[u.id]&&LASTA[u.id].sk;const i=R.findIndex(r=>!r.dis&&same(r.sk,la));return i>=0?i:R.findIndex(r=>!r.dis);};
   /* 技・術は 2 段階：1 回目のタップで指を動かす → 指のある行をもう 1 回タップで決定（cur＝指の行） */
   let cur=-1;
-  const mark=i=>{cur=i;const l=$('#cmd .c38l');if(!l)return;l.querySelectorAll('.r').forEach((b,j)=>b.classList.toggle('pk',j===i));};
+  const mark=i=>{cur=i;if(B)B.sel22=R[i]&&R[i].sk||null;/* 狙いの輪の Weak と、見積もり（js/battle/foresee.js） */const l=$('#cmd .c38l');if(!l)return;l.querySelectorAll('.r').forEach((b,j)=>b.classList.toggle('pk',j===i));};
   B.res=()=>res(autoPick(u));
   const use=sk=>{if(sk.t==='all'||sk.t==='self')return fin(sk);
    if(sk.t==='one'||sk.basic){if(!B.tgt||!B.tgt.alive)B.tgt=aliveE()[0];return fin(sk,B.tgt);}
@@ -76,27 +81,29 @@ chooseRoot=function(u,ctx={}){const idx=ctx.idx||0,tot=ctx.n||1;
     return{el:'道',ec:'#7dffa8',n:ITEMS[k].n,d:ITEMS[k].d,cost:'×'+(I[k]||0),ng:!I[k],dis:!I[k]||(rv&&!down),now:1,sk:{n:ITEMS[k].n,k:'item',id:k,t:'ally',d:ITEMS[k].d},f:()=>use({k:'item',id:k,t:'ally',revive:rv,n:ITEMS[k].n})};})};draw();};
   const swaps=()=>{const rs=G.members.filter(id=>!B.heroes.some(h=>h.id===id)&&G.h[id].hp!==0);
    sub={t:'交代',rows:rs.map(id=>({face:id,n:HB[id].name,d:`Lv${G.h[id].lv}　${D.HERO[id]?D.HERO[id].w:''}`,cost:'交代',now:1,f:()=>res({swap:id})}))};draw();};
-  const draw=()=>{const c=$('#cmd');c.className='c38';if(lock){c.innerHTML='<div class="c38w">…</div>';return;}R=rows();if(!sub&&(cur<0||!R[cur]||R[cur].dis))cur=pkOf();const pk=sub?-1:cur;
+  const draw=()=>{const c=$('#cmd');c.className='c38';if(lock){c.innerHTML='<div class="c38w">…</div>';return;}R=rows();if(!sub&&(cur<0||!R[cur]||R[cur].dis))cur=pkOf();const pk=sub?-1:cur;if(!sub)B.sel22=R[cur]&&R[cur].sk||null;
    const rsN=G.members.filter(id=>!B.heroes.some(h=>h.id===id)&&G.h[id].hp!==0).length,ag=Math.floor(u.aw?100:u.ag),aw=canAw(u);
    c.innerHTML=`<div class="c38p">
-    <div class="c38h" style="--ec:${elCol(u.id)}"><img class="fc" src="${face(u.id,u.aw)}" alt=""><div class="nm"><b>${esc(u.name)}</b><small>${idx+1}/${tot}${u.aw?`　${SEIRIN.n} 残り${X.awLeft(u)}`:''}</small></div>
+    <div class="c38h" style="--ec:${elCol(u.id)}">${team(u)}<div class="nm"><b>${esc(u.name)}</b>${u.aw?`<small>${SEIRIN.n} ${X.awLeft(u)}</small>`:''}</div>
      <button class="aw${aw?' rdy':''}${u.aw?' on':''}" data-c38="aw" ${aw?'':'aria-disabled="true"'} style="--g:${ag}%"><i></i><b>${u.aw?'星臨中':aw?'星臨':ag+'%'}</b></button></div>
     ${chips(u)}
     ${sub?`<div class="c38t"><button data-c38="sub">${GL.back}</button><b>${sub.t}</b></div>`:''}
-    <div class="c38l">${R.map((r,i)=>`<button class="r ${r.cls||''}${r.ng?' ng':''}${i===pk?' pk':''}" data-i38="${i}" ${r.dis?'disabled':''}>${r.face?`<img src="${face(r.face)}" alt="">`:r.sk&&r.sk.k!=='item'?elStack(r.sk,B.tgt):hx(r.el,r.ec,'el')}<span class="n">${r.tag?`<em>${r.tag}</em>`:''}${esc(r.n).replace(/^(.*)$/,'$1')}${r.lv?`<small>技Lv${r.lv}</small>`:''}${r.d&&(r.face||sub)?`<small class="d">${esc(r.d)}</small>`:''}</span>${costHTML(r.cost,r.lp,r.ng)}${r.sk?`<span class="inf" data-inf38="${i}">i</span>`:''}</button>`).join('')}</div>
+    <div class="c38l">${R.map((r,i)=>`<button class="r ${r.cls||''}${r.ng?' ng':''}${i===pk?' pk':''}" data-i38="${i}" ${r.dis?'disabled':''}>${r.face?`<img src="${face(r.face)}" alt="">`:r.sk&&r.sk.k!=='item'?elStack(r.sk,B.tgt):hx(r.el,r.ec,'el')}<span class="n">${r.tag?`<em>${r.tag}</em>`:''}${esc(r.n).replace(/^(.*)$/,'$1')}${r.lv?`<small>技Lv${r.lv}</small>`:''}${r.d&&(r.face||sub)?`<small class="d">${esc(r.d)}</small>`:''}</span>${scope(r.sk)}${costHTML(r.cost,r.lp,r.ng)}${r.sk?`<span class="inf" data-inf38="${i}">i</span>`:''}</button>`).join('')}</div>
     <div class="c38f"><button data-c38="it" ${sub?'disabled':''}>${GL.bag}<small>道具</small></button><button data-c38="sw" ${rsN&&!u.swapped&&!u.aw&&!sub?'':'disabled'}>${GL.swap}<small>交代</small></button></div></div>`;
    c.scrollTop=0;const l=c.querySelector('.c38l');if(l)l.scrollTop=0;if(B.pick&&B.pick.u===u)B.pick.canBack=idx>0&&!sub&&!lock;try{bbar(true);}catch(e){}};
   B.pick={u,
    row:i=>{const r=R[i];if(!r||r.dis||lock)return;if(!sub&&cur!==i){SFX.sel();mark(i);return;}r.f();},
    info:i=>{const r=R[i];if(r&&r.sk){SFX.sel();info(r.sk,u);}},
    back:()=>{if(lock||sub||idx<=0)return;res({back:1});},
+   to:i=>{if(lock||i<0||i>=idx)return;SFX.sel();res({back:1,to:i});},
    cmd:k=>{if(lock)return;SFX.sel();if(k==='back')return res({back:1});if(k==='it')return items();if(k==='sw')return swaps();if(k==='sub'){sub=null;draw();}if(k==='aw')B.pick.aw();},
    rep:()=>{const s=repOK(u);if(s&&!lock)use(s);},retarget:()=>{draw();},
    aw:async()=>{if(lock||u.aw||!canAw(u))return;if(DEV())u.ag=100;lock=true;sub=null;draw();const rr=B.res;B.res=null;await awaken(u);B.res=rr;lock=false;draw();}};
-  draw();refresh();});};
+  draw();refresh();if(!auto)try{tip(canAw(u)?'awake':'battle');}catch(e){}});};/* 初めての戦闘・初めての星臨だけ説明（ver0.68） */
 /* コマンド欄のタップ（技の行・ⓘ・下の段） */
 $('#cmd').addEventListener('click',e=>{const c=$('#cmd');if(!c.classList.contains('c38')||!B||!B.pick)return;
  const inf=e.target.closest('[data-inf38]');if(inf){e.stopPropagation();B.pick.info(+inf.dataset.inf38);return;}
+ const hb=e.target.closest('[data-h68]');if(hb){if(+hb.dataset.h68>=0&&B.pick.to)B.pick.to(+hb.dataset.h68);return;}
  const b=e.target.closest('[data-c38]');if(b){if(b.getAttribute('aria-disabled')==='true'||b.disabled)return;B.pick.cmd(b.dataset.c38);return;}
  const r=e.target.closest('[data-i38]');if(r&&!r.disabled)B.pick.row(+r.dataset.i38);},true);
 

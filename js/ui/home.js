@@ -1,7 +1,7 @@
 /* ===== ホーム画面（灯都ルミナス）の正本：「出撃」（コマンド戦闘のステージ）を主役にした重ね表示 =====
  置き換え：js/v22.js townMenu が作る #labels の .h22（依頼リボン・戦闘力・挑戦・NEXT・右の縦メニュー・左列）と
  js/td/menu.js の td-entry。townMenu を最後に 1 回だけ包み、中身を作り直す。背景の街（drawHome）はそのまま。
- クリックは js/v22.js の HGO（data-h22）をそのまま使う。TD への入口は TDM.map / TDM.prep。 */
+ クリックは js/v22.js の HGO（data-h22）と下のタブ（data-nav。HOME.nav を各画面が下に置く）。 */
 'use strict';
 const HOME=(()=>{
 const P={
@@ -20,21 +20,25 @@ const P={
  sword:'M13.2.8h2v2l-8 8 1 1-1.2 1.2-1-1-2.2 2.2-2.2-2.2 2.2-2.2-1-1L3 7.6l1 1z'};
 const ic=k=>`<svg class="hm-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="${P[k]}"${k==='map'?' fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"':''}/></svg>`;
 const dot=on=>on?'<i class="hm-dot"></i>':'';
-/* 次に挑むステージ：前がクリア済みで自分が未クリアの最初。全部クリアなら最後 */
+/* 次に挑むステージ：前がクリア済みで自分が未クリアの最初 → 全部クリアなら星 3 でない最初 → それも無ければ天への塔 */
 function nextStage(){const O=TDD.ORDER,c=(G.td&&G.td.c)||{};
- for(let i=0;i<O.length;i++){if(!(c[O[i]]>0)&&(i===0||c[O[i-1]]>0))return O[i];}return O[O.length-1];}
+ for(let i=0;i<O.length;i++){if(!(c[O[i]]>0)&&(i===0||c[O[i-1]]>0))return O[i];}return O.find(id=>c[id]<3)||TDD.INF||O[O.length-1];}
+/* ---------- 下のタブ（ver0.68：ホームと、出撃・仲間・強化・鍛冶・持ち物の各画面で共通。どこからでも移れる） ---------- */
+const TABS=[['def','出撃',()=>TDM.map()],['party','仲間',()=>UNIT.open()],['up','強化',()=>tavern()],['smith','鍛冶',()=>smith()],['bag','持ち物',()=>invMenu()]];
+function nav(on){let ready=0;try{ready=GROW.readyN();}catch(e){}
+ return `<nav class="hm-nav${on?' in':''}">${TABS.map(([k,l])=>`<button data-nav="${k}"${k===on?' class="on" aria-current="page"':''}>${ic(k)}<b>${l}</b>${k==='up'?dot(ready>0):''}</button>`).join('')}</nav>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.classList.contains('on'))return;try{SFX.sel();}catch(_){}
+ for(const s of['#tdm','#unit','#grow','#fac','#zk']){const el=document.querySelector(s);if(el)el.classList.add('hide');}
+ try{V22.HM.on=false;}catch(_){}document.querySelector('#app').classList.remove('home22');const t=TABS.find(x=>x[0]===b.dataset.nav);if(t)t[2]();},true);
 function build(){
- const id=nextStage(),S=TDD.STAGE[id]||{},ch=(()=>{try{return TDM.chOf(id).ch;}catch(e){return'';}})();
- let ready=0;try{ready=GROW.readyN();}catch(e){}
- const f=n=>typeof fmt==='function'?fmt(n):n;
- const tabs=[['def','出撃','data-hm="map"'],['party','仲間','data-hm="unit"'],['up','強化','data-h22="tavern"'],['smith','鍛冶','data-h22="smith"']];
+ const id=nextStage(),S=TDD.STAGE[id]||{},ch=(()=>{try{return S.inf?'∞':TDM.chOf(id).ch;}catch(e){return'';}})(),n=((G.td&&G.td.c)||{})[id]||0;
+ const f=n=>typeof fmt==='function'?fmt(n):n,esc=s=>String(s||'').replace(/[<>&]/g,'');
  return `<div class="h22 hm">
   <div class="hm-top"><span class="hm-res"><img src="${ICON.coin}" alt=""><b>${f(G.gold||0)}</b></span><span class="hm-res"><i class="hm-xp">${ic('up')}</i><b>${f(G.xpStock||0)}</b></span>
-   <button class="hm-bt" data-hm="sheet" aria-label="menu">${ic('menu')}</button></div>
-  <div class="hm-sheet" hidden>${[['news','bell','お知らせ'],['inv','bag','持ち物'],['zk','book','図鑑'],['appraise','eye','鑑定'],['menu','save','セーブ']].map(([g,k,l])=>`<button data-h22="${g}">${ic(k)}<b>${l}</b></button>`).join('')}${G.dev?`<button data-hm="dev">${ic('smith')}<b>DEV</b></button>`:''}</div>
-  <div class="hm-main"><button class="hm-go" data-hm="prep" data-id="${id}">${ic('def')}<b>${String(S.name||"出撃").replace(/[<>&]/g,"")}</b><small>Lv${S.lv||''}</small></button>
-   <button class="hm-map" data-hm="map" aria-label="map">${ic('map')}</button></div>
-  <nav class="hm-nav">${tabs.map(([k,l,a])=>`<button ${a}>${ic(k)}<b>${l}</b>${k==='up'?dot(ready>0):''}</button>`).join('')}</nav></div>`;}
+   <button class="hm-bt" data-hm="sheet" aria-label="メニュー">${ic('menu')}</button></div>
+  <div class="hm-sheet" hidden>${[['news','bell','お知らせ'],['zk','book','図鑑'],['appraise','eye','鑑定'],['menu','save','セーブ']].map(([g,k,l])=>`<button data-h22="${g}">${ic(k)}<b>${l}</b></button>`).join('')}${G.dev?`<button data-hm="dev">${ic('smith')}<b>DEV</b></button>`:''}</div>
+  <div class="hm-main"><button class="hm-go" data-hm="prep" data-id="${id}">${ic('def')}<span class="t"><small>${esc(ch)}</small><b>${esc(S.name)||'出撃'}</b></span><span class="r"><em>Lv${S.lv||''}</em>${S.inf?'':`<span class="ss">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`}</span></button></div>
+  ${nav('')}</div>`;}
 {const _tm=townMenu;townMenu=function(){const r=_tm.apply(this,arguments);try{const L=document.querySelector('#labels');if(!L)return r;
  const toast=L.querySelector('.h22toast');L.innerHTML=build();if(toast)L.appendChild(toast);}catch(e){console.error(e);}return r;};}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!b||scene!=='town')return;e.stopPropagation();
@@ -44,4 +48,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!
  else if(a==='map')TDM.map();
  else if(a==='dev'){const s=document.querySelector('#labels .hm-sheet');if(s)s.hidden=true;DEVUI.open();}
  else if(a==='unit'){if(typeof UNIT!=='undefined')UNIT.open();else partyScreen();}},true);
-return{nextStage,build};})();
+return{nextStage,build,nav};})();

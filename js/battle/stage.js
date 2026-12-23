@@ -36,16 +36,22 @@ function finish(win){const id=R.id,S=R.S,o={win,stars:[win?1:0,win&&!R.fell?1:0,
  let Q={rw:{xp:0,gold:0},first:false,chips:''};try{Q=TDM.settle(id,{over:o});}catch(e){console.error(e);}
  const ov=$('#ov');ov.className='';ov.classList.remove('hide');
  let html=Q.sheet;
- if(!html){const goals=[['勝利',o.stars[0]],['誰も倒れない',o.stars[1]],[`${R.par} ターン以内`,o.stars[2]]];
-  html=`<h3>${win?'勝利':'敗北'}</h3><div class="sub">${esc(TDM.chOf(id).ch)}・${esc(S.name)}</div>
-  <div class="td-stars">${o.stars.map(s=>`<i class="${s?'on':''}"></i>`).join('')}</div><ul class="td-goal">${goals.map(([t,s])=>`<li class="${s?'on':''}">${esc(t)}</li>`).join('')}</ul>
-  ${win?`<div class="td-rw"><span>経験値 <b>${Q.rw.xp}</b></span><span>ゴールド <b>${Q.rw.gold}</b></span>${Q.first?'<span>初回</span>':''}${Q.chips||''}</div>`:''}
-  <div class="td-acts"><button class="td-btn" data-a="again">もう一度</button>${win?`<button class="td-btn on" data-a="next">次へ</button>`:`<button class="td-btn" data-a="map">戻る</button>`}</div>`;}
- ov.innerHTML=`<div class="stg-res"><div class="td-panel">${html}</div></div>`;
+ const pt=G.party.filter(p=>G.h[p]),up=()=>{try{return pt.some(p=>GROW.can(p));}catch(e){return false;}},low=!S.inf&&pt.reduce((a,p)=>a+G.h[p].lv,0)/Math.max(1,pt.length)<S.lv;
+ const team=()=>`<div class="rs68">${pt.map(p=>`<span><img src="${TDM.pic(p,p,0,48)}" alt=""><b>Lv${G.h[p].lv}</b></span>`).join('')}</div>`;
+ const grow=main=>`<button class="td-btn${main?' on':''}" data-a="grow">強化${up()?'<i class="hm-dot"></i>':''}</button>`;
+ if(!html){const goals=[['勝利',o.stars[0]],['全員無事',o.stars[1]],[`${R.turns}/${R.par} ターン`,o.stars[2]]],rw=Q.rw||{};
+  html=`<div class="sub">${esc(TDM.chOf(id).ch)}　${esc(S.name)}</div><h3>${win?'勝利':'敗北'}</h3>
+  <ul class="gl68">${goals.map(([t,s])=>`<li class="${win&&s?'on':''}"><i></i><small>${esc(t)}</small></li>`).join('')}</ul>${team()}
+  ${win?`<div class="rw68">${Q.first?'<em>初回</em>':''}<span><i class="gr-xp"></i><b>+${fmt(rw.xp||0)}</b></span><span><img src="${ICON.coin}" alt="G"><b>+${fmt(rw.gold||0)}</b></span>${rw.stone?`<span><i class="ic-stone"></i><b>+${rw.stone}</b></span>`:''}</div>`:''}
+  <div class="td-acts">${win?`${grow()}<button class="td-btn" data-a="again">もう一度</button><button class="td-btn on" data-a="next">次へ</button>`:`<button class="td-btn" data-a="map">編成</button>${grow(low&&up())}<button class="td-btn${low&&up()?'':' on'}" data-a="again">再挑戦</button>`}</div>`;}
+ ov.innerHTML=`<div class="stg-res ${win||S.inf?'win':'lose'}"><div class="td-panel">${html}</div></div>`;
  try{TDM.cleared(id,win,Q.first);}catch(e){}
- ov.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;e.stopPropagation();const k=a.dataset.a;ov.onclick=null;ov.classList.add('hide');ov.innerHTML='';
-  const prev=G.party.slice();R=null;
-  if(k==='again')return TDM.prep(id);if(k==='next')return TDM.after(id,true);return TDM.after(id,false);};}
+ ov.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;e.stopPropagation();const k=a.dataset.a;
+  /* 強化：この窓は残したまま強化の画面へ。戻ったら Lv を描き直す */
+  if(k==='grow'){ov.classList.add('hide');GROW.openFor(pt.find(p=>GROW.can(p))||pt[0],()=>{ov.classList.remove('hide');const t=ov.querySelector('.rs68');if(t)t.outerHTML=team();const d=ov.querySelector('.hm-dot');if(d&&!up())d.remove();});return;}
+  ov.onclick=null;ov.classList.add('hide');ov.innerHTML='';R=null;
+  /* もう一度：同じ仲間ですぐ出撃。初めて仲間が加わるときは、先に加入の会話へ */
+  if(k==='again')return TDM.pending()?TDM.after(id,true):run(id,pt);if(k==='next')return TDM.after(id,true);return win||S.inf?TDM.after(id,false):TDM.prep(id);};}
 /* 背景：ver0.62 で描き込んだ 8 テーマ（TDBG）を旧戦闘の小さな画面（幅 W=180・高さ H は画面に合わせて変わる）に合成。
  地面の始まり（TDBG.GT）を高さの 30%、TDBG の下端を画面の下端に合わせ、横は中央（キャラの立つ所）を切り出す */
 const BGC={};
@@ -55,5 +61,8 @@ function tdBg(th){const key=th+'|'+H;if(BGC[key])return BGC[key];const kk=.7*H/(
  g.drawImage(L.sky,40,0);g.drawImage(L.far,40,0);g.drawImage(L.mid,40,0);g.drawImage(L.ground,0,0);
  g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(7,7,26,.12)';g.fillRect(0,0,W,H);return BGC[key]=c;}
 {const _mb=makeBg;makeBg=function(th,boss){if(scene==='battle'&&R&&typeof TDBG!=='undefined'){try{return tdBg(R.S.th||'ash');}catch(e){console.error(e);}}return _mb(th,boss);};}
+/* 戦闘中のメニューの「撤退」「最初から」。塔は、そこまでの到達を精算する */
+function quit(again){if(!R||!B)return;const id=R.id,S=R.S,pt=G.party.slice();B.over=true;B.pick=null;B.res=null;$('#cmd').innerHTML='';
+ if(S.inf&&!again)return finish(false);for(const p of pt)if(G.h[p]){G.h[p].hp=null;G.h[p].lp=null;}R=null;if(again)return run(id,pt);TDM.prep(id);}
 function hide(){/* 旧戦闘の画面はホーム・地図が上書きする */}
-return{run,hide,wavesOf,TUNE,get cur(){return R;},get last(){return LAST;}};})();
+return{run,hide,quit,wavesOf,TUNE,get cur(){return R;},get last(){return LAST;}};})();

@@ -243,7 +243,7 @@ const TIPS={
  party:['編成',['カードを<b>タップで選び</b>、入れ替えたい相手をタップ。<b>同じカードをもう一度</b>タップで詳細・装備へ。','カードの背景は、その仲間の<b>星盤</b>。解放した星が光ってつながる。✦ボタンから星盤へ。']],
  board:['星盤',['Lvが上がるともらえる<b>星ポイント</b>で星を解放する。<b>光る輪の星</b>が今解放できる星。','迷ったら<b>おまかせ</b>。<b>リセット</b>は無料なので、気軽に試せる。']],
  how:['遊び方',['<b>灯都</b>で準備 → <b>出撃</b>で各地へ → ボスを倒すと次の章へ。街に戻るとHP全回復＆自動セーブ。','戦闘：弱点を突いて大ダメージ、ゲージ100%で<b>星臨</b>（行動を消費しない）','育成：<b>編成</b>から装備と<b>星盤</b>。<b>星詠みの塔</b>でジョブと星臨の試練。','<b>記録・設定</b>：セーブは3スロット。オートの星臨・拾う前フィルター・テキスト速度を変えられる。']]};
-function tip(key){if(!G||G.dev||!G.set||G.set.tut===false||!G.tut||G.tut[key]||!TIPS[key]||$('#tip'))return false;G.tut[key]=1;tipShow(key);return true;}
+function tip(key){if(!G||G.dev||!G.set||G.set.tut===false||!G.tut||G.tut[key]||!TIPS[key]||$('#tip')||(key==='town'&&(scene!=='town'||['#tdm','#unit','#grow','#fac','#zk'].some(q=>{const e=$(q);return e&&!e.classList.contains('hide');}))))return false;/* 街の説明はホームが見えているときだけ */G.tut[key]=1;tipShow(key);return true;}
 function tipShow(key){const[t,pg]=TIPS[key],old=$('#tip');if(old)old.remove();let i=0;const d=document.createElement('div');d.id='tip';$('#app').appendChild(d);
  const fp=scene==='field'&&F?F.pause:null;if(fp!==null)F.pause=true;
  const close=()=>{d.remove();if(fp!==null&&scene==='field'&&F)F.pause=fp;};
@@ -255,19 +255,25 @@ const SLOTK=['astral_save_v1','astral_save_s2','astral_save_s3'];
 const slotGet=i=>{try{const s=localStorage.getItem(SLOTK[i]);return s?JSON.parse(s):null;}catch(e){return null;}};
 const slotCur=()=>Math.max(0,SLOTK.indexOf(SAVE));
 const chapOf=f=>f.boss8?'クリア後':f.boss7?'終章':f.boss6?'第6章':f.boss5?'第5章':f.boss4?'第4章':f.boss3?'第3章':f.boss2?'第2章':f.boss1?'第1章':'序章';
-const slotTxt=s=>{if(!s)return'― 記録なし ―';const ps=(s.party||['rio']).filter(id=>s.h&&s.h[id]);return`${chapOf(s.flags||{})}　Lv${Math.max(1,...ps.map(id=>s.h[id].lv))}　${ps.map(id=>HB[id]?HB[id].name:'').join('・')}<small>${fmt(s.gold||0)}G　出撃${s.sorties||0}回</small>`;};
+/* どこまで進んだか：章のステージ（G.td.c）の次に挑む章。無い古いセーブは旧フラグから（ver0.68） */
+const chapNow=s=>{try{const c=(s.td&&s.td.c)||{},O=TDD.ORDER,nx=O.find(id=>!(c[id]>0));if(!Object.keys(c).length)return chapOf(s.flags||{});return nx?TDM.chOf(nx).ch:'クリア後';}catch(e){return chapOf(s.flags||{});}};
+const slotTxt=s=>{if(!s)return'― 記録なし ―';const ps=(s.party||['rio']).filter(id=>s.h&&s.h[id]);return`${chapNow(s)}　Lv${Math.max(1,...ps.map(id=>s.h[id].lv))}　${ps.map(id=>HB[id]?HB[id].name:'').join('・')}<small>${fmt(s.gold||0)}G　出撃${s.sorties||0}回</small>`;};
 title=function(){const last=Math.min(2,Math.max(0,+(lsGet('astral_slot')||0)));SAVE=SLOTK[last];show('title');const ov=$('#ov');ov.classList.remove('hide');ov.classList.add('ttl');
  ov.innerHTML=`<canvas id="tcv" width="180" height="320"></canvas><div class="tlogo">ASTRAL<br>BREAKER</div><div class="tsub">〜 星継ぎの灯 〜</div><div class="tmenu" id="tm"></div>
  <div class="note" id="hw" style="display:none"><b>遊び方</b><br>・灯都で準備→「出撃」で各地へ。タップした場所へ歩く。<br>・魔物に<b>自分からぶつかると先制攻撃</b>。宝箱・採取ポイントを探そう。<br>・戦闘：技を2回タップで決定。弱点を突いて大ダメージ、ゲージ100%で<b>星臨</b>（行動を消費しない）。<br>・街に戻るとHP全回復＆自動セーブ。<b>編成</b>で装備と星盤。セーブは3スロット。</div>
  <div class="tfoot"><button id="devg">開発者モード</button><div class="ver" id="verL">${VER}</div></div>`;
  const tm=$('#tm'),has=()=>SLOTK.some((k,i)=>slotGet(i));
- const main=()=>{tm.className='tmenu';tm.innerHTML=`<button class="big" id="newg">はじめから</button><button class="big gold" id="cont" ${has()?'':'disabled style="opacity:.35"'}>つづきから</button><button class="big" id="howto" style="height:40px;font-size:13px">遊び方</button>`;
-  $('#howto').onclick=()=>{const h=$('#hw');h.style.display=h.style.display==='none'?'block':'none';};$('#newg').onclick=()=>{au();SFX.sel();pick(true);};$('#cont').onclick=()=>{au();SFX.sel();pick(false);};};
- const pick=nw=>{$('#hw').style.display='none';let warn=-1;tm.className='tmenu sl';
+ /* ver0.68：記録があれば「つづける」（最後に遊んだスロット）が主役。ほかの記録は「スロット」から。記録が無ければ「はじめから」だけ */
+ const load=i=>{const s=slotGet(i);if(!s)return;SAVE=SLOTK[i];lsSet('astral_slot',i);migrate(Object.assign(newGame(),s));setSpeed(G.speed||1);enterTown('おかえりなさい。');};
+ const main=()=>{const li=slotGet(last)?last:SLOTK.findIndex((k,i)=>slotGet(i)),s=li>=0?slotGet(li):null;tm.className='tmenu m68';
+  tm.innerHTML=s?`<button class="big gold" id="cont"><b>つづける</b><small>${slotTxt(s).replace(/<small>.*/,'')}</small></button><button class="big" id="newg">はじめから</button><button class="big" id="slots">スロット</button>`:`<button class="big gold" id="newg"><b>はじめる</b></button>`;
+  $('#newg').onclick=()=>{au();SFX.sel();const e=SLOTK.findIndex((k,i)=>!slotGet(i));if(!has()&&e>=0)return start(e);pick(true);};if(s){$('#cont').onclick=()=>{SFX.sel();au();load(li);};$('#slots').onclick=()=>{au();SFX.sel();pick(false);};}};tm._main=main;
+ const start=i=>{SAVE=SLOTK[i];lsSet('astral_slot',i);migrate(newGame());setSpeed(1);SFX.aw();enterTown('');try{const tp=$('#tip');if(tp){tp.remove();delete G.tut.town;}/* 街の説明は、初めてホームに戻ったときに */const id=TDD.ORDER[0];TDM.prep(id);}catch(e){console.error(e);}};
+ const pick=nw=>{const hw=$('#hw');if(hw)hw.style.display='none';/* 遊び方の欄は titleTap（v38/menu.js）が消していることがある */let warn=-1;tm.className='tmenu sl';
   const r=()=>{tm.innerHTML=`<div class="slh">${nw?'はじめから：使うスロットを選ぶ':'つづきから：スロットを選ぶ'}</div>`+SLOTK.map((k,i)=>{const s=slotGet(i);return`<button class="slc${s?'':' emp'}${i===last&&s?' last':''}" data-s="${i}" ${!nw&&!s?'disabled':''}><b>スロット${i+1}${warn===i?'　<span style="color:#ff9a9a">もう一度押すと上書きして開始</span>':''}</b><span>${slotTxt(s)}</span></button>`;}).join('')+'<button class="big" id="slb" style="height:38px;font-size:13px">戻る</button>';
    $('#slb').onclick=()=>{SFX.sel();main();};tm.querySelectorAll('.slc').forEach(b=>b.onclick=()=>{au();const i=+b.dataset.s,s=slotGet(i);
-    if(nw){if(s&&warn!==i){warn=i;SFX.sel();return r();}SAVE=SLOTK[i];lsSet('astral_slot',i);migrate(newGame());setSpeed(1);SFX.aw();enterTown('<b>序章</b>――大灯が揺らぎ、虚蝕が街に迫る。灯守見習いのリオは、元騎士団長ガルドと共に灰の街道へ向かう。');}
-    else if(s){SAVE=SLOTK[i];lsSet('astral_slot',i);migrate(Object.assign(newGame(),s));setSpeed(G.speed||1);enterTown('おかえりなさい。');}});};r();};
+    if(nw){if(s&&warn!==i){warn=i;SFX.sel();return r();}start(i);}
+    else if(s)load(i);});};r();};
  $('#devg').onclick=()=>{au();devStart();};main();deco16();const v=$('#verL');if(v)v.textContent=VER;};
 /* 記録メニュー：今のスロット表示・別スロットへの複製・設定 */
 {const _sm=saveMenu;saveMenu=function(m){_sm(m);if(SAVE===DEVKEY){addCmd('設定','テキスト速度・オート・フィルター',()=>cfgOpen(),3);return;}const cur=slotCur();
@@ -282,7 +288,7 @@ function dev17(m){log((m||'<b>ver0.17 快適さ＋UI再構築</b>')+`<br><small>
  menu([{l:'編成画面を開く',cls:'ready',s:'カード・戦闘力・控え',f:()=>partyScreen()},{l:'マップ選択を開く',s:'プレビュー・CLEAR・ドロップ',f:()=>worldMap()},
   {l:'新しい戦闘画面（3体）',s:'狙い・2タップ決定・リピート・AUTO',f:()=>devBattle([{kind:'snowwolf',lv:30},{kind:'yukirei',lv:30},{kind:'onimusha',lv:30}],'kouka',{boss:false})},
   {l:'新しい戦闘画面（ボス）',s:'禁書の守護像',f:()=>devBattle([{kind:'boss2',lv:10}],'midori')},{l:'設定を開く',s:'テキスト速度・オート・フィルター',f:()=>cfgOpen()},
-  {l:'チュートリアルを全て見る',s:'全9種を順番に表示',f:()=>{const ks=Object.keys(TIPS);let i=0;const nx=()=>{if(i>=ks.length)return;tipShow(ks[i++]);const t=setInterval(()=>{if(!$('#tip')){clearInterval(t);nx();}},200);};nx();}},
+  {l:'チュートリアルを全て見る',s:'順番に表示',f:()=>{const ks=Object.keys(TIPS);let i=0;const nx=()=>{if(i>=ks.length)return;tipShow(ks[i++]);const t=setInterval(()=>{if(!$('#tip')){clearInterval(t);nx();}},200);};nx();}},
   {l:'フィルターの動作テスト',s:'装備を10個拾って結果を見る',f:()=>{const o=[];for(let i=0;i<10;i++)o.push(addLoot(genItem(30,0)));save();dev17('拾った結果：<br><small>'+o.join('、')+'</small>');}},{l:'戻る',cls:'back',f:()=>dvMenu()}],true);}
 {const _dv=dvMenu;dvMenu=function(m){_dv(m);const c=$('#cmd'),b=document.createElement('button');b.className='c ready';b.innerHTML='ver0.17 快適さ＋UI再構築<small>編成・マップ選択・戦闘画面・3スロット・設定・チュートリアル</small>';b.onclick=()=>{SFX.sel();dev17();};c.insertBefore(b,c.children[0]);if(c.children[1])c.children[1].classList.remove('ready');};}
 if(scene==='title')title();

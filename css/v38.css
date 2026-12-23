@@ -8,7 +8,7 @@
 #app.v38[data-sc="battle"] #cv,#app.v38[data-sc="battle"] #labels,#app.v38[data-sc="battle"] #pops,#app.v38[data-sc="battle"] #hl24,
 #app.v38[data-sc="battle"] #fx25,#app.v38[data-sc="battle"] #mk25,#app.v38[data-sc="battle"] #rt22{translate:0 0;transition:translate .5s var(--ez38)}
 #app.v38.in38[data-sc="battle"] #cv,#app.v38.in38[data-sc="battle"] #labels,#app.v38.in38[data-sc="battle"] #pops,#app.v38.in38[data-sc="battle"] #hl24,
-#app.v38.in38[data-sc="battle"] #fx25,#app.v38.in38[data-sc="battle"] #mk25,#app.v38.in38[data-sc="battle"] #rt22{translate:0 var(--sl38);transition:translate .42s var(--ez38)}
+#app.v38.in38[data-sc="battle"] #fx25,#app.v38.in38[data-sc="battle"] #mk25,#app.v38.in38[data-sc="battle"] #rt22,#app.v38.in38[data-sc="battle"] #fr68{translate:0 var(--sl38);transition:translate .42s var(--ez38)}
 #app.v38[data-sc="battle"] #stage{background:#05070f}
 
 /* ==================== 戦闘：コマンド欄（RS 風） ==================== */
@@ -83,7 +83,7 @@
 
 /* ==================== 戦闘：下の帯（戻る・AUTO・リピート） ==================== */
 /* ver0.49：左端に小さな「戻る」、AUTO は低く小さい濃紺の札（金の縁・再生の印）。入っている AUTO だけ金に光る */
-#app.v38[data-sc="battle"] #bbar.b38{position:absolute;z-index:6;left:max(8px,var(--sal,0px));right:max(8px,var(--sar,0px));bottom:calc(var(--sab,0px) + 6px);width:auto !important;transform:none !important;display:grid !important;grid-template-columns:50px 1fr 1fr .9fr !important;gap:5px !important;margin:0 !important;padding:0 !important}
+#app.v38[data-sc="battle"] #bbar.b38{position:absolute;z-index:6;left:max(8px,var(--sal,0px));right:max(8px,var(--sar,0px));bottom:calc(var(--sab,0px) + 6px);width:auto !important;transform:none !important;display:grid !important;grid-template-columns:44px 1.12fr 1.12fr .9fr !important;gap:5px !important;margin:0 !important;padding:0 !important}
 #app.v38 #bbar.b38 button{position:relative;height:36px;border-radius:6px;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"M PLUS 1p",sans-serif !important;font-weight:900;font-size:12px;line-height:1.05;letter-spacing:.02em;overflow:hidden}
 #app.v38 #bbar.b38 button small{display:block;font-family:"M PLUS 1p",sans-serif !important;font-size:8.5px;font-weight:800;margin-top:1px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #app.v38 #bbar.b38 .bk{border:1px solid rgba(160,240,220,.55);background:linear-gradient(180deg,#1e5a52,#0e2e30);color:#e8fff8;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(0,0,0,.5)}
@@ -216,3 +216,7 @@
 .c38l .r.ougi.pk{border-color:#fff6c8;box-shadow:inset 0 0 0 1px #2a1600,inset 0 0 0 3px #e0a020,inset 0 0 22px rgba(255,214,90,.7),inset 0 2px 0 rgba(255,240,190,.6)}
 .c38l .r.ougi:disabled{animation:none}.c38l .r.ougi:disabled::after{display:none}
 @keyframes ogs49{0%,35%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ver0.68：下の帯の字が細い画面で縦に割れないように */
+#app.v38 #bbar.b38 .au{padding:0 5px;gap:4px}#app.v38 #bbar.b38 .au .t{white-space:nowrap}#app.v38 #bbar.b38 .au small{left:29px}#app.v38 #bbar.b38 .rp{white-space:nowrap}
+@media (max-width:400px){#app.v38 #bbar.b38 .au .lt{font-size:12px;letter-spacing:0}#app.v38 #bbar.b38 .au .t b{font-size:10.5px}#app.v38 #bbar.b38 .au .ai{width:17px;height:17px}#app.v38 #bbar.b38 .au small{left:25px;font-size:7.5px}}

@@ -13,3 +13,46 @@
 /* 旧戦闘のステージの結果（js/battle/stage.js） */
 #ov .stg-res{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,7,26,.78);z-index:950;padding:16px}
 #ov .stg-res .td-panel{width:min(360px,100%)}
+
+/* ---------- ver0.68：出撃準備（景色に名前と印を重ねる・弱点を突ける属性・下の 3 つのボタン） ---------- */
+#tdm .td-btn.on{color:var(--tk-shade)}
+#tdm .td-btn:disabled{background:transparent;color:var(--tk-void);box-shadow:0 0 0 1px var(--tk-void)}
+.pr68 .tdm-prev{box-shadow:var(--tk-frame)}
+.pr68 .tdm-cht{right:110px}
+.pr68 .tdm-tags{position:absolute;right:10px;bottom:10px;margin:0;flex-wrap:nowrap}
+.tdm-foes{margin-top:12px}
+.tdm-pool .hit{position:absolute;left:3px;top:3px;display:flex;flex-direction:column;gap:2px}
+.tdm-pool .hit i{width:15px;height:15px;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:800;line-height:1;background:var(--tk-shade);color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.tdm-go{position:fixed;left:max(0px,calc(50vw - 240px));right:max(0px,calc(50vw - 240px));bottom:0;z-index:2;display:grid;grid-template-columns:1fr .8fr 1.9fr;gap:8px;padding:22px 10px calc(env(safe-area-inset-bottom,0px) + 14px)}
+#tdm:has(.tdm-go){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 90px)}
+#tdm .tdm-go .td-btn{width:auto;font-size:var(--tk-fs-m);box-shadow:var(--tk-frame),var(--tk-drop)}
+#tdm .tdm-go .td-btn.on{font-size:var(--tk-fs-xl);letter-spacing:.2em;box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-lamp-deep),0 4px 0 var(--tk-shade)}
+#tdm .tdm-go .td-btn:disabled{box-shadow:0 0 0 1px var(--tk-void);background:var(--tk-night)}
+/* ---------- 結果の窓：景色を残して、星 → 仲間 → 報酬 → 次の一手 ---------- */
+#ov .stg-res{align-items:flex-end;padding:0;background:linear-gradient(rgba(7,7,26,.25),rgba(7,7,26,.72) 45%)}
+#ov .stg-res .td-panel{width:min(480px,100%);padding:20px 16px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -3px 0 var(--tk-lamp),0 -4px 0 var(--tk-shade);animation:rs68 .32s cubic-bezier(.2,.8,.3,1) both}
+#ov .stg-res.lose .td-panel{box-shadow:0 -3px 0 var(--tk-void),0 -4px 0 var(--tk-shade)}
+#ov .stg-res h3{font-size:36px;letter-spacing:.3em;text-indent:.3em;line-height:1.2;color:var(--tk-star);font-weight:700}
+#ov .stg-res.lose h3{color:var(--tk-ink-2)}
+#ov .stg-res .sub{margin:0}
+@keyframes rs68{from{transform:translateY(60px);opacity:0}}
+.gl68{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 14px;padding:0}
+.gl68 li{display:flex;flex-direction:column;align-items:center;gap:5px}
+.gl68 i{width:44px;height:44px;background:#3a3658;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.gl68 li:nth-child(2) i{width:54px;height:54px;margin-top:-10px}
+.gl68 li.on i{background:var(--tk-star);animation:st68 .4s cubic-bezier(.2,1.6,.4,1) both .25s}.gl68 li.on:nth-child(2) i{animation-delay:.42s}.gl68 li.on:nth-child(3) i{animation-delay:.59s}
+@keyframes st68{from{transform:scale(0) rotate(-70deg)}}
+.gl68 small{font-size:var(--tk-fs-s);color:var(--tk-void);font-variant-numeric:tabular-nums}.gl68 li.on small{color:var(--tk-ink)}
+.rs68{display:flex;justify-content:center;gap:18px;padding:10px 0 8px;background:var(--tk-night);box-shadow:inset 0 0 0 1px var(--tk-line)}
+.rs68 span{display:flex;flex-direction:column;align-items:center;gap:2px}.rs68 img{height:48px;image-rendering:pixelated}.rs68 b{font-size:var(--tk-fs-s);font-variant-numeric:tabular-nums}
+.lose .rs68 img{filter:saturate(.35) brightness(.75)}
+.rw68{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.rw68 span{display:flex;align-items:center;gap:6px}.rw68 b{font-size:var(--tk-fs-l);color:var(--tk-star);font-variant-numeric:tabular-nums}
+.rw68 img{width:18px;height:18px;image-rendering:pixelated}.rw68 .ic-stone{width:12px;height:15px}
+.rw68 em{font-style:normal;font-size:var(--tk-fs-xs);font-weight:800;color:var(--tk-shade);background:var(--tk-lamp);padding:2px 7px}
+#ov .stg-res .td-acts{display:flex;gap:8px;margin-top:18px}
+#ov .stg-res .td-btn{position:relative;flex:1;height:48px;padding:0 4px;border:0;color:var(--tk-ink);font-size:var(--tk-fs-m);box-shadow:var(--tk-frame),var(--tk-drop);cursor:pointer}
+#ov .stg-res .td-btn.on{flex:1.5;color:var(--tk-shade);font-size:var(--tk-fs-l);box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-lamp-deep),0 4px 0 var(--tk-shade)}
+@media (prefers-reduced-motion:reduce){#ov .stg-res .td-panel,.gl68 li.on i{animation:none}}
+/* 結果の窓の間は、戦闘の下の帯と上のボタンを隠す */
+body:has(#ov .stg-res) #bbar,body:has(#ov .stg-res) #bt22{visibility:hidden!important}

@@ -7,7 +7,7 @@
 | 1 | `js/core.js` | 1 |  |  |
 | 2 | `js/art.js` | 2 | ドット絵（1文字＝1ドット） |  |
 | 3 | `js/sprite/legacy/dot.js` | 10 | ver0.19 ピクセルアート・レンダラ（dot.js） | PX |
-| 4 | `js/engine.js` | 41 | 背景（ディザリング生成） |  |
+| 4 | `js/engine.js` | 42 | 背景（ディザリング生成） |  |
 | 5 | `js/items.js` | 12 | 装備（ハクスラ） | BSTAR |
 | 6 | `js/ch1.js` | 7 | 第1章データ |  |
 | 7 | `js/ch2.js` | 7 | 第2章データ |  |
@@ -23,7 +23,7 @@
 | 17 | `js/ch8.js` | 18 | ver0.14 クリア後：虚の回廊・竜の巣・セレス・ヴァルク・虚蝕化エリア |  |
 | 18 | `js/ch9.js` | 34 | ver0.15 絆と会話：絆イベント・会話ウィンドウ（表情5種）・専用ユニーク装備・図鑑 |  |
 | 19 | `js/ver16.js` | 15 | ver0.16 音と絵：エリア別BGM・星臨BGM切替・戦闘キャラ48×48ドット・（部位破壊は ver0.25 で削除） |  |
-| 20 | `js/ver17.js` | 42 | ver0.17 快適さ＋UI再構築 |  |
+| 20 | `js/ver17.js` | 43 | ver0.17 快適さ＋UI再構築 |  |
 | 21 | `js/ver19-pre.js` | 0 | ver0.19（前処理） |  |
 | 22 | `js/sprite/legacy/px.js` | 21 | ver0.18 ドット絵エンジン |  |
 | 23 | `js/sprite/legacy/px-hero.js` | 12 | ver0.18 仲間12人のドット絵（頭・胴は手描き、腕・脚・武器は姿勢から描く） |  |
@@ -91,11 +91,11 @@
 | 85 | `js/rs/core.js` | 21 | 戦闘システム（能力値・習得・技セット・アビリティ・陣形・セーブ） | RSC |
 | 86 | `js/data/equip7.js` | 4 | 装備の能力影響（EQ7：装備が上げるのは基礎ステータスだけ。ver0.45 新規の正本） | EQ7 |
 | 87 | `js/rs/mastery.js` | 17 | 技・術の練達（RSM。ver0.47 新規の正本。旧「技Lv（熟練）」を置き換え） | RSM |
-| 88 | `js/rs/battle.js` | 35 | 戦闘の進行（ターン制・BP・HP/LP） | RSB |
-| 89 | `js/rs/ui.js` | 23 | 戦闘システムの画面 | RSU |
+| 88 | `js/rs/battle.js` | 36 | 戦闘の進行（ターン制・BP・HP/LP） | RSB |
+| 89 | `js/rs/ui.js` | 25 | 戦闘システムの画面 | RSU |
 | 90 | `js/v38/core.js` | 4 | ver0.38 土台：攻撃属性 8 種・武器種 8 種・セーブの移行・LP | V38 |
 | 91 | `js/v38/battle-ui.js` | 8 | ver0.38 戦闘画面 | V38B |
-| 92 | `js/v38/menu.js` | 24 | ver0.38 画面全体の整理 | V38M |
+| 92 | `js/v38/menu.js` | 27 | ver0.38 画面全体の整理 | V38M |
 | 93 | `js/ui/skill-icons.js` | 5 | 技・術のアイコン（SKICON：白いシルエットの絵柄 27 種＋技 → 絵柄の対応。js/rs/ui.js の skIcon が使う） |  |
 | 94 | `js/ui/board.js` | 5 | 星盤・天星盤の画面（ver0.39 で 1 ファイルにまとめた。画面の正本はここ） | BOARDUI |
 | 95 | `js/ui/equip-info.js` | 4 | 装備品の詳細（EQINFO：装備アイコンのタップで出るポップアップの正本。新規） | EQINFO |
@@ -105,7 +105,7 @@
 | 99 | `js/ui/damage.js` | 3 | 戦闘のダメージ表示の書体（TX24 の書式の最終定義。ロマサガRS の録画に合わせた） |  |
 | 100 | `js/ui/keywords.js` | 8 | 用語のハイライト（KW：効果の説明文の用語を緑で示し、タップで詳しい説明を出す正本。ver0.45 新規） | KW |
 | 101 | `js/ui/battle-pop.js` | 11 | 戦闘中の表示（見出し・状態・数字）の正本（BPOP。ver0.46 新規。決まりは docs/BATTLE-FLOW.md） | BPOP |
-| 102 | `js/ui/growth.js` | 5 | 強化メニュー（経験値のストックとレベルアップ・旧「酒場」を統合した正本。ver0.48 新規） | GROW |
+| 102 | `js/ui/growth.js` | 6 | 強化メニュー（経験値のストックとレベルアップ・旧「酒場」を統合した正本。ver0.48 新規） | GROW |
 | 103 | `js/td/data.js` | 15 | 仲間・敵・報酬のデータ（TDD。ver0.60 からコマンド戦闘の補助。ステージは js/td/stages.js） | TDD |
 | 104 | `js/td/stages.js` | 9 | 章とステージ（TDD.STAGE・TDD.CH・TDD.ORDER の正本）。ver0.60 からコマンド戦闘のステージ（マップなし） |  |
 | 105 | `js/td/bg.js` | 26 | 戦闘と章の地図の背景（TDBG）：章ごとの空・遠景・中景・地面。コマンド戦闘（js/cb/view.js）が被写界深度をかけて重ねる | TDBG |
@@ -116,17 +116,18 @@
 | 110 | `js/td/fx.js` | 21 | TD の戦闘の演出（TDFX）：技ごとのエフェクト・星臨の短い暗転・粒・敵の歩き/被弾/崩れ。描くだけで、ロジック（TDS）の結果に触れない | TDFX |
 | 111 | `js/td/skicon.js` | 4 | 戦闘の技ボタンの絵（TDI）：SKICON の白いシルエットから、技ごとのドット絵のアイコンを作る（ver0.58） | TDI |
 | 112 | `js/td/uanim.js` | 6 | TD：味方の状態ごとのコマ送り（TDA。素材パック assets_src/chars の anims を引く） | TDA |
-| 113 | `js/td/menu.js` | 14 | TD の章の地図・出撃準備・会話・仲間の加入（TDM）。戦闘画面は js/td/view.js（TD） | TDM |
-| 114 | `js/battle/stage.js` | 6 | 章のステージを ver0.49 のロマサガRS風の戦闘で戦う（STG。ver0.63 でコマンド戦闘 js/cb/* を置き換えた正本） | STG |
+| 113 | `js/td/menu.js` | 16 | TD の章の地図・出撃準備・会話・仲間の加入（TDM）。戦闘画面は js/td/view.js（TD） | TDM |
+| 114 | `js/battle/stage.js` | 7 | 章のステージを ver0.49 のロマサガRS風の戦闘で戦う（STG。ver0.63 でコマンド戦闘 js/cb/* を置き換えた正本） | STG |
 | 115 | `js/battle/celes.js` | 4 | 旧戦闘（ver0.49 のロマサガRS風）でセレスだけを今のコマ送りと演出で描く橋（CEL。ver0.63） | CEL |
 | 116 | `js/battle/fx-celes-rs.js` | 11 | セレスの技・術の演出（CFX。ver0.66 の正本。旧戦闘の座標で直接描く） | CFX |
 | 117 | `js/ui/battle-status.js` | 3 | 戦闘の強化・弱体のアイコン（BST。ver0.66 の正本） | BST |
 | 118 | `js/battle/showcase.js` | 2 | 星臨と奥義の見せ場のカットイン（SHOW。ver0.65 の正本） | SHOW |
 | 119 | `js/battle/hd2d.js` | 14 | 戦闘の 2D-HD の見た目と、技・術・星臨・奥義の注目画面（HD。ver0.66 の正本） | HD |
-| 120 | `js/ui/home.js` | 4 | ホーム画面（灯都ルミナス）の正本：「出撃」（コマンド戦闘のステージ）を主役にした重ね表示 | HOME |
-| 121 | `js/ui/unit.js` | 12 | 仲間の画面（UNIT）：一覧＋1 人の詳細（ver0.60 からコマンド戦闘の能力）。Lv・技 5 つ・奥義・アビリティ 3 つ・装備・星盤をここにまとめる | UNIT |
-| 122 | `js/ui/zukan.js` | 3 | 図鑑の一覧（ZKUI）：敵・仲間・装備の全画面の一覧。ver0.54 新規 | ZKUI |
-| 123 | `js/ui/dev.js` | 4 | 開発者モードの正本（タイトルの「開発者モード」・ホームの ≡ の DEV） | DEVUI |
+| 120 | `js/battle/foresee.js` | 8 | 戦況の先読み（FORE。ver0.68）：敵の行動の予告・ダメージの見積もり・HP の細い帯・WAVE の印 | FORE |
+| 121 | `js/ui/home.js` | 5 | ホーム画面（灯都ルミナス）の正本：「出撃」（コマンド戦闘のステージ）を主役にした重ね表示 | HOME |
+| 122 | `js/ui/unit.js` | 12 | 仲間の画面（UNIT）：一覧＋1 人の詳細（ver0.60 からコマンド戦闘の能力）。Lv・技 5 つ・奥義・アビリティ 3 つ・装備・星盤をここにまとめる | UNIT |
+| 123 | `js/ui/zukan.js` | 3 | 図鑑の一覧（ZKUI）：敵・仲間・装備の全画面の一覧。ver0.54 新規 | ZKUI |
+| 124 | `js/ui/dev.js` | 4 | 開発者モードの正本（タイトルの「開発者モード」・ホームの ≡ の DEV） | DEVUI |
 
 ## 上書きの連鎖（2 ファイル以上で定義・上書きされる関数）
 
@@ -134,8 +135,8 @@
 
 | 関数 | 定義 → 上書き（読み込み順） |
 |---|---|
-| `draw` | engine.js → ver16.js → ver17.js → sprite/legacy/dot-rig.js → motion/fx19.js → ver19.js → v21.js → v22.js → v23.js → v25.js → sprite/spx.js → zukan/viewer.js → battle/core.js → battle/flow.js → rs/ui.js → v38/battle-ui.js → ui/inv.js → ui/battle-pop.js → ui/growth.js → td/fxkit.js → td/fx.js → battle/celes.js → battle/fx-celes-rs.js → ui/battle-status.js → ui/unit.js → ui/zukan.js → ui/dev.js |
-| `startBattle` | engine.js → ch8.js → ver18-battle.js → ver19.js → v20-battle.js → v21.js → v22.js → v23.js → v24.js → v25.js → battle/seq.js → battle/flow.js → rs/battle.js → v38/core.js → v38/battle-ui.js → ui/battle-pop.js → battle/celes.js → battle/fx-celes-rs.js → battle/hd2d.js |
+| `draw` | engine.js → ver16.js → ver17.js → sprite/legacy/dot-rig.js → motion/fx19.js → ver19.js → v21.js → v22.js → v23.js → v25.js → sprite/spx.js → zukan/viewer.js → battle/core.js → battle/flow.js → rs/ui.js → v38/battle-ui.js → ui/inv.js → ui/battle-pop.js → ui/growth.js → td/fxkit.js → td/fx.js → battle/celes.js → battle/fx-celes-rs.js → ui/battle-status.js → battle/foresee.js → ui/unit.js → ui/zukan.js → ui/dev.js |
+| `startBattle` | engine.js → ch8.js → ver18-battle.js → ver19.js → v20-battle.js → v21.js → v22.js → v23.js → v24.js → v25.js → battle/seq.js → battle/flow.js → rs/battle.js → v38/core.js → v38/battle-ui.js → ui/battle-pop.js → battle/celes.js → battle/fx-celes-rs.js → battle/hd2d.js → battle/foresee.js |
 | `title` | town.js → ver16.js → ver17.js → ver18-town.js → ver19.js → v20-ui.js → v21.js → v22.js → v23.js → v24.js → v25.js → v30.js → v31/core.js → v32.js → v33.js → battle/version.js → v38/menu.js |
 | `show` | core.js → ver17.js → ver18-town.js → v20-ui.js → v22.js → v23.js → v24.js → v25.js → battle/flow.js → v38/battle-ui.js → ui/inv.js → ui/keywords.js → ui/battle-pop.js → td/menu.js |
 | `dvMenu` | core.js → ch9.js → ver16.js → ver17.js → ver18-town.js → v20-ui.js → v21.js → v23.js → v24.js → v25.js → v29.js → v30.js → battle/viewer.js |
@@ -175,10 +176,13 @@
 | `pick` | ver17.js → v31/items.js → battle/seq.js → td/uanim.js → battle/stage.js |
 | `put` | ver16.js → items/icons36.js → rs/battle.js → td/uanim.js → ui/battle-status.js |
 | `run` | engine.js → battle/prim.js → td/menu.js → battle/stage.js → battle/hd2d.js |
+| `start` | ver17.js → zukan/viewer.js → battle/viewer.js → battle/celes.js → battle/fx-celes-rs.js |
+| `tick` | motion/anim.js → v25.js → ui/battle-pop.js → ui/battle-status.js → battle/foresee.js |
 | `addLoot` | items.js → ch9.js → ver17.js → v20-ui.js |
 | `bbar` | ver17.js → v22.js → v25.js → rs/ui.js |
 | `board` | town.js → ver18-town.js → v22.js → ui/party.js |
 | `burst` | motion/fx19.js → v24-text.js → battle/core.js → battle/fx-celes-rs.js |
+| `card` | ver17.js → v22.js → battle/foresee.js → ui/unit.js |
 | `cut` | sprite/spx.js → battle/prim.js → ui/battle-pop.js → battle/showcase.js |
 | `end` | engine.js → v20-ui.js → rs/battle.js → battle/stage.js |
 | `exprFace` | ch9.js → ver18-art.js → ver19-art.js → sprite/spx.js |
@@ -193,14 +197,11 @@
 | `ring` | motion/fx19.js → v21-art.js → td/sfx.js → td/fxkit.js |
 | `skillList` | items.js → v20-battle.js → v31/board.js → rs/core.js |
 | `sparks` | v21-items.js → battle/prim.js → td/fxkit.js → td/fx.js |
-| `start` | zukan/viewer.js → battle/viewer.js → battle/celes.js → battle/fx-celes-rs.js |
-| `tick` | motion/anim.js → v25.js → ui/battle-pop.js → ui/battle-status.js |
 | `voidKind` | ch8.js → ver19-pre.js → ver18-art.js → sprite/spx.js |
 | `worldMap` | town.js → ver17.js → ver18-town.js → v22.js |
 | `arm` | sprite/legacy/px.js → sprite/legacy/dot-rig.js → v24.js |
 | `base` | motion/anim.js → sprite/facing.js → td/bg.js |
 | `bonus` | items.js → ch9.js → v31/board.js |
-| `card` | ver17.js → v22.js → ui/unit.js |
 | `chooseRoot` | engine.js → ch8.js → rs/ui.js |
 | `clear` | motion/fx19.js → battle/core.js → ui/battle-pop.js |
 | `dot` | motion/fx19.js → td/fxkit.js → ui/home.js |
@@ -218,6 +219,7 @@
 | `itemIcon` | ch3.js → v21-art.js → v31/items.js |
 | `key` | ver18-field.js → sprite/facing.js → ui/smith.js |
 | `kill` | engine.js → battle/core.js → rs/battle.js |
+| `layer` | v24.js → ui/battle-pop.js → battle/foresee.js |
 | `leg` | sprite/legacy/px.js → sprite/legacy/px-enemy.js → sprite/legacy/dot-rig.js |
 | `line` | battle/core.js → td/bg.js → battle/fx-celes-rs.js |
 | `list` | motion/registry.js → zukan/zukan.js → ui/unit.js |
@@ -229,6 +231,7 @@
 | `mid` | ver19.js → td/bg.js → battle/fx-celes-rs.js |
 | `nextStage` | ch7.js → ver18-battle.js → ui/home.js |
 | `now` | v24.js → ui/battle-pop.js → battle/fx-celes-rs.js |
+| `one` | v24.js → items/icons36.js → battle/foresee.js |
 | `openBoard` | items.js → v21.js → v31/board.js |
 | `part` | sprite/legacy/px.js → motion/fx19.js → td/fx.js |
 | `pic` | ui/growth.js → td/menu.js → ui/unit.js |
@@ -242,16 +245,19 @@
 | `roomOpen` | ver18-town.js → v22.js → v23.js |
 | `royalItem` | ch5.js → v31/items.js → data/resist.js |
 | `score` | items.js → v20-battle.js → rs/battle.js |
+| `set` | sprite/facing.js → battle/core.js → battle/foresee.js |
 | `smith` | town.js → v31/items.js → ui/smith.js |
 | `stars` | rs/ui.js → td/fxkit.js → td/menu.js |
 | `talk` | ch9.js → ver17.js → td/menu.js |
 | `tavern` | town.js → ch9.js → ver18-town.js |
 | `tierOf` | v21-items.js → v24.js → v31/items.js |
 | `tint` | sprite/legacy/dot.js → v24-text.js → battle/core.js |
+| `wave` | td/fx-celes.js → battle/stage.js → battle/foresee.js |
 | `ATK` | engine.js → v38/core.js |
 | `BCH` | items.js → v21.js |
 | `INF` | v31/core.js → rs/core.js |
 | `abPop` | rs/battle.js → ui/unit.js |
+| `act` | v38/menu.js → ui/smith.js |
 | `actEnd` | v24.js → ui/battle-pop.js |
 | `after` | battle/seq.js → td/menu.js |
 | `appW` | v22.js → v23.js |
@@ -291,6 +297,7 @@
 | `enhance` | town.js → ui/smith.js |
 | `ensure` | v21.js → ui/inv.js |
 | `eqs` | ver17.js → v22.js |
+| `est` | rs/battle.js → battle/foresee.js |
 | `exec` | battle/seq.js → battle/viewer.js |
 | `find` | v31/items.js → battle/seq.js |
 | `fitField` | ch3.js → v23.js |
@@ -317,7 +324,6 @@
 | `isBuff` | v20-battle.js → v24.js |
 | `items` | rs/ui.js → ui/smith.js |
 | `kind` | data/resist.js → ui/battle-status.js |
-| `layer` | v24.js → ui/battle-pop.js |
 | `lit` | sprite/legacy/px-enemy.js → motion/fx19.js |
 | `look` | ver19-art.js → ui/keywords.js |
 | `main` | ver17.js → ui/smith.js |
@@ -327,7 +333,6 @@
 | `mem` | ver18-town.js → td/uanim.js |
 | `need` | ui/smith.js → ui/growth.js |
 | `newMember` | ch1.js → v31/items.js |
-| `one` | v24.js → items/icons36.js |
 | `opening` | v25.js → rs/battle.js |
 | `parse` | ver19-art.js → sprite/spx.js |
 | `pickHero` | engine.js → rs/battle.js |
@@ -344,11 +349,11 @@
 | `rgb` | td/fxkit.js → td/skicon.js |
 | `rgb2hsl` | sprite/legacy/dot.js → v31/enemies.js |
 | `rise` | battle/prim.js → td/fx.js |
+| `roll` | ch7.js → battle/foresee.js |
 | `rows` | motion/skeleton.js → rs/ui.js |
 | `royalRand` | ch5.js → v31/items.js |
 | `sOf` | engine.js → battle/fx-celes-rs.js |
 | `saveMenu` | town.js → ver17.js |
-| `set` | sprite/facing.js → battle/core.js |
 | `shade` | items.js → items/icons36.js |
 | `shadow` | v21-items.js → items/icons36.js |
 | `shk` | td/fx-celes-ult.js → td/fx.js |
@@ -370,6 +375,7 @@
 | `strike` | ver19.js → battle/seq.js |
 | `sum` | data/resist.js → data/equip7.js |
 | `svg` | v20-ui.js → ui/skill-icons.js |
+| `team` | rs/ui.js → battle/stage.js |
 | `tip` | ver17.js → battle/fx-celes-rs.js |
 | `toast` | v22.js → ui/smith.js |
 | `toggle` | sprite/facing.js → td/sfx.js |
@@ -377,7 +383,7 @@
 | `trialMenu` | awaken.js → ui/party.js |
 | `ult` | td/fx-celes-ult.js → td/fx.js |
 | `uqItem` | ch9.js → v31/items.js |
-| `wave` | td/fx-celes.js → battle/stage.js |
+| `val` | data/equip7.js → td/menu.js |
 | `wbase` | items.js → ch8.js |
 | `whiteOf` | sprite/legacy/dot.js → ver16.js |
 | `wpOf` | v20-battle.js → rs/ui.js |

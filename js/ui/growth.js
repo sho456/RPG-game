@@ -36,20 +36,22 @@ const order=()=>{const o=Object.keys(TDD.ROLE);return(G.members||[]).filter(id=>
 /* n レベル上げるのに要る経験値 */
 function costN(id,n){const h=G.h[id];let s=need(id);if(h.lv>=cap(id))return 0;try{for(let l=h.lv+1;l<Math.min(cap(id),h.lv+n);l++)s+=V31.xpNeed(l);}catch(e){}return s;}
 function build(){if(root)return;root=document.createElement('div');root.id='grow';root.className='hide';document.body.appendChild(root);root.addEventListener('click',onClick);}
-function open(){build();const L=order();if(!SEL||!L.includes(SEL))SEL=L.find(i=>can(i))||G.party[0]||L[0];root.classList.remove('hide');draw();root.scrollTop=0;}
-function close(){if(root)root.classList.add('hide');try{townMenu();}catch(e){}}
+let back=null;/* 戻り先（結果の窓から開いたとき） */
+function openFor(id,bk){if(id)SEL=id;open();back=bk||null;draw();}
+function open(){back=null;build();const L=order();if(!SEL||!L.includes(SEL))SEL=L.find(i=>can(i))||G.party[0]||L[0];root.classList.remove('hide');draw();root.scrollTop=0;}
+function close(){if(root)root.classList.add('hide');if(back){const b=back;back=null;return b();}try{townMenu();}catch(e){}}
 function draw(){if(!root)return;const L=order(),id=SEL,h=G.h[id],d=TDD.HERO[id],R=TDD.ROLE[d.role],mx=h.lv>=cap(id),nd=need(id),sv=stock();
  const pc=mx?100:Math.min(100,(h.xp||0)/Math.max(1,(h.xp||0)+nd)*100);
- const btn=(n,l)=>{const c=mx?0:costN(id,n),ok=!mx&&sv>=nd;return`<button class="gr-up${ok?' ok':''}" data-a="up" data-v="${n}" ${ok?'':'aria-disabled="true"'}><b>${l}</b><span>${mx?'':xpI+fm(c)}</span></button>`;};
+ const btn=(n,l)=>{const c=mx?0:costN(id,n),ok=!mx&&sv>=nd;if(mx===false&&n>1&&ok&&c>sv){/* 足りないときは、今の分で上がるところまで（ver0.68） */let k=0,s=nd;while(s<=sv&&k<n&&h.lv+k<cap(id)){k++;s+=V31.xpNeed(h.lv+k);}return`<button class="gr-up ok" data-a="up" data-v="${n}"><b>+${k}</b><span>${xpI+fm(costN(id,k))}</span></button>`;}return`<button class="gr-up${ok?' ok':''}" data-a="up" data-v="${n}" ${ok?'':'aria-disabled="true"'}><b>${l}</b><span>${mx?'':xpI+fm(c)}</span></button>`;};
  root.innerHTML=`<header class="gr-h"><button class="gr-b" data-a="home" aria-label="戻る">◀</button><b>強化</b><span class="gr-sum">${xpI}${fm(sv)}</span></header>
  <section class="gr-hero"><span class="gr-role" style="background:${R.col}"></span><div class="gr-pv"><img src="${pic(id,110)}" alt=""></div>
   <div class="gr-id"><b>${esc(HB[id].name)}</b><span class="gr-lv">Lv <strong>${h.lv}</strong><em>/${cap(id)}</em></span><div class="gr-bar"><i style="width:${pc}%"></i></div></div></section>
  <div class="gr-ups">${btn(1,'+1')}${btn(10,'+10')}${btn(9999,'MAX')}</div>
  <ul class="gr-grid">${L.map(i=>{const hh=G.h[i],r=TDD.ROLE[TDD.HERO[i].role];
-  return`<li><button class="${i===id?'sel':''}" data-a="sel" data-v="${i}"><span class="r" style="background:${r.col}"></span><img src="${pic(i,52)}" alt=""><b>${esc(HB[i].name)}</b><em>Lv${hh.lv}</em>${can(i)?'<i class="gr-dot"></i>':''}</button></li>`;}).join('')}</ul>`;}
+  return`<li><button class="${i===id?'sel':''}" data-a="sel" data-v="${i}"><span class="r" style="background:${r.col}"></span><img src="${pic(i,52)}" alt=""><b>${esc(HB[i].name)}</b><em>Lv${hh.lv}</em>${can(i)?'<i class="gr-dot"></i>':''}</button></li>`;}).join('')}</ul>${back?'':HOME.nav('up')}`;}
 function onClick(e){const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(a==='home')return close();
  if(a==='sel'){SEL=v;try{SFX.sel();}catch(x){}draw();return;}
  if(a==='up'){if(b.getAttribute('aria-disabled'))return;const k=lvUp(SEL,+v||1);if(k){try{SFX.aw();}catch(x){}save();}draw();}}
 tavern=open;
-return{open,stock,add,lvUp,need,can,readyN,toCap};})();
+return{open,openFor,stock,add,lvUp,need,can,readyN,toCap};})();

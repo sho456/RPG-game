@@ -513,3 +513,10 @@ button,textarea{font-family:inherit}
 .mleg{position:absolute;left:4px;right:4px;bottom:4px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;pointer-events:none}
 .mleg span{display:flex;align-items:center;gap:3px;font-size:10px;padding:1px 6px;border-radius:8px;background:rgba(6,8,20,.85);border:1px solid #5a4a20;color:#e8e4f4;white-space:nowrap}
 .mleg i{width:7px;height:7px;border:1px solid #0a0c18;display:inline-block}
+
+/* タイトルのメニュー（ver0.68）：続ける人は「つづける」、初めての人は「はじめる」だけが主役 */
+#ov.ttl .tmenu.m68{background:none;border:0;box-shadow:none;padding:0}
+#ov.ttl .tmenu.m68 .big{border-radius:2px;border:0;background:#272a52;box-shadow:0 0 0 1px #07071a,0 0 0 2px #3b3f72,0 4px 0 #07071a}
+#ov.ttl .tmenu.m68 .big.gold{grid-column:1/-1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#f2b347;color:#07071a;box-shadow:0 0 0 2px #8a5414,0 0 0 3px #07071a,0 5px 0 #07071a}
+#ov.ttl .tmenu.m68 .gold b{font-size:20px;letter-spacing:.2em;font-family:inherit!important}
+#ov.ttl .tmenu.m68 .gold small{font-size:11px;letter-spacing:0;color:#5a3408;font-weight:700;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -33,7 +33,7 @@ function ensure(){if(root)return;root=document.createElement('div');root.id='fac
 function show(o,acts){ensure();const old=root.querySelector('.fc-body'),keep=(old&&root.className===o.cls)?old.scrollTop:0;
  ACT=acts||{};root.className=o.cls;
  root.innerHTML=`<header class="fc-h"><button class="fc-bk" data-a="back" aria-label="back">◀</button><b>${o.title}</b><span class="fc-res">${o.res||''}</span></header>${o.tabs?`<nav class="fc-tabs">${o.tabs}</nav>`:''}
- <div class="fc-body">${o.body}</div><footer class="fc-f">${o.foot||''}</footer>${o.toast?`<div class="fc-toast">${o.toast}</div>`:''}`;
+ <div class="fc-body">${o.body}</div><footer class="fc-f">${o.foot||''}</footer>${HOME.nav({'鍛冶':'smith','持ち物':'bag'}[o.title]||'x')}${o.toast?`<div class="fc-toast">${o.toast}</div>`:''}`;
  const b=root.querySelector('.fc-body');if(b)b.scrollTop=keep;}
 function hide(){if(root)root.className='hide';}
 const gold=()=>`<span class="fc-g">${coin()}<b>${fm(G.gold)}</b></span>`;

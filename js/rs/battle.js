@@ -151,10 +151,13 @@ async function drainCounters(){const q=B&&B.rs?B.rs.cq:[];let n=0;while(q.length
   for(const e of effs(c.a))if(e.t==='ctst'&&c.t.alive&&Math.random()<C.ailP(c.a,c.t,{k:e.k,p:e.v})){abPop(c.a,e.src);V20.addSt(c.t,e.k,1,1);}}if(B&&B.rs)B.rs.cq=[];}
 
 /* ==================== 敵の狙い ==================== */
-pickHero=function(){const hs=aliveH();const g=hs.find(h=>h.id==='gald'&&h.aw);if(g)return g;
+/* rollHero＝挑発などの重みで 1 人選ぶ（予告にも使う）。pickHero(e)＝実行のとき：予告した相手（e._pt＝並びの番号）がいればその人。
+ 予告のあとに挑発した仲間がいれば、必ずそちらを狙う（ver0.68） */
+function rollHero(){const hs=aliveH();const w=hs.map(h=>1+(h.taunt>0?6:0)+sumE(h,'taunt')*1.5);let r=Math.random()*w.reduce((a,b)=>a+b,0),pk=hs[0];for(let i=0;i<hs.length;i++){if((r-=w[i])<0){pk=hs[i];break;}}return pk;}
+pickHero=function(e){const hs=aliveH();const g=hs.find(h=>h.id==='gald'&&h.aw);const pi=e?e._pt:null;if(e)e._pt=null;if(g)return g;
  /* 追い打ち：まれに、倒れている味方（LP が残っている）を狙う */
  const down=B&&B.rs?B.heroes.filter(h=>!h.alive&&(h.lp||0)>0):[];if(down.length&&hs.length&&Math.random()<.1)return down[Math.random()*down.length|0];
- const w=hs.map(h=>1+(h.taunt>0?6:0)+sumE(h,'taunt')*1.5);let r=Math.random()*w.reduce((a,b)=>a+b,0),pk=hs[0];for(let i=0;i<hs.length;i++){if((r-=w[i])<0){pk=hs[i];break;}}
+ let pk=pi!=null?B.heroes[pi]:null;if(pk&&pk.alive){const tn=hs.filter(h=>h.taunt>0);if(tn.length&&!tn.includes(pk))pk=tn[0];}else pk=rollHero();
  return cover(pk);};
 /* かばう：HPが半分以下の味方への単体攻撃を、かばうアビリティを持つ仲間が受ける */
 function cover(pk){try{if(!pk||pk.hp>pk.mhp*.5)return pk;for(const h of aliveH()){if(h===pk||h.hp<h.mhp*.3)continue;const c=sumE(h,'cover');if(c>0&&Math.random()<c){abPop(h,(effs(h).find(e=>e.t==='cover')||{}).src||'かばう');return h;}}}catch(e){console.error(e);}return pk;}
@@ -207,25 +210,27 @@ function kaiyuEnd(){for(const h of aliveH()){const s=(h.sts||[]).find(x=>x.k==='
 function roundEnd(){try{kaiyuEnd();}catch(e){console.error(e);}for(const h of B.heroes){if(h.taunt>0)h.taunt--;
   if(h.aw&&h.alive){h.awT=(h.awT||0)+1;if(h.awT>=awN(h)){endAw(h,true);h._awE=null;log(`${h.name}の星臨が解けた`);}}}
  refresh();}
+/* 1 ターンの行動の数：速いボスは 2 回 */
+const actN=(e,avg)=>{if(avg==null){const hs=aliveH();avg=hs.reduce((a,h)=>a+spdOf(h),0)/Math.max(1,hs.length);}return e.boss&&e.spd>avg*1.35?2:1;};
 /* 行動順 */
 function buildOrder(cmds){const L=[],hs=aliveH(),avg=hs.reduce((a,h)=>a+spdOf(h),0)/Math.max(1,hs.length);
  for(const[u,c]of cmds){if(!u.alive)continue;const pr=sumE(u,'prio'),sp=(c&&c.sk&&c.sk.prio?c.sk.prio*1000:0)+(B.rs.round===1&&sumE(u,'prio1')>0?5000:0);
   L.push({u,c,v:spdOf(u)*(.9+Math.random()*.2)*(1+pr/100)+sp-(u._rsLate?3000:0)});u._rsLate=0;}
- for(const e of aliveE()){const n=e.boss&&e.spd>avg*1.35?2:1;for(let k=0;k<n;k++){L.push({u:e,v:e.spd*(.9+Math.random()*.2)*(k?.55:1)-(e._rsLate?3000:0)});}e._rsLate=0;}
+ for(const e of aliveE()){const n=actN(e,avg);for(let k=0;k<n;k++){L.push({u:e,v:e.spd*(.9+Math.random()*.2)*(k?.55:1)-(e._rsLate?3000:0)});}e._rsLate=0;}
  return L.sort((a,b)=>b.v-a.v);}
 const ctSnap=()=>{const m=new Map();for(const x of[...B.heroes,...B.enemies])m.set(x,{ct:x.ct||0,alive:x.alive});return m;};
 function ctApply(m,actor,q){for(const[x,s]of m){if(x===actor||!s.alive||!x.alive)continue;const d=(x.ct||0)-s.ct;if(Math.abs(d)<1e-6)continue;const i=q.findIndex(e=>e.u===x);
  if(d>0){if(i>=0){const[e]=q.splice(i,1);q.push(e);}else x._rsLate=1;}else if(i>=0){const[e]=q.splice(i,1);q.unshift(e);}x.ct=s.ct;}}
 
 /* 入力（味方全員の行動を先に決める）。B.rs.phase：'input'（コマンド入力中）／'act'（行動中） */
-async function inputPhase(myB){const cmds=new Map();let list=B.heroes.filter(h=>h.alive),i=0;B.rs.phase='input';B.rs.cmds=cmds;
+async function inputPhase(myB){const cmds=new Map();let list=B.heroes.filter(h=>h.alive),i=0;B.rs.phase='input';B.rs.cmds=cmds;try{FORE.plan();}catch(e){console.error(e);}
  while(i<list.length){if(B!==myB||B.over)return null;const u=list[i];if(!u.alive||!B.heroes.includes(u)){i++;continue;}
   B.cur=u;B.lastH=u;B.rs.idx=i;B.rs.tot=list.length;if(DEV())u.sp=u.bpMax;refresh();
   let ch=auto?(await wait(120),autoPick(u)):await chooseRoot(u,{idx:i,n:list.length});
   if(B!==myB||B.over)return null;
   if(!ch)ch={sk:ATK(u),t:aliveE()[0]};
   if(ch.aw){if(!u.aw&&(u.ag>=100||DEV())&&B.heroes.filter(h=>h.aw).length<2){$('#cmd').innerHTML='';await awaken(u);}else ch={sk:ATK(u),t:aliveE()[0]};if(ch.aw)continue;}
-  if(ch.back){if(i>0){i--;cmds.delete(list[i]);}continue;}
+  if(ch.back){/* back：1 人前へ。to があればその番号の仲間まで戻る */const to=ch.to!=null?Math.max(0,Math.min(i,ch.to)):Math.max(0,i-1);while(i>to){i--;cmds.delete(list[i]);}continue;}
   if(ch.swap){const nh=hero(ch.swap),idx=B.heroes.indexOf(u);nh.x=u.x;nh.y=u.y;nh.ct=0;nh.swapped=1;G.h[u.id].hp=u.hp;G.h[u.id].lp=u.lp;B.heroes[idx]=nh;G.party[G.party.indexOf(u.id)]=ch.swap;
    try{V20.STN&&(nh.sts=[]);}catch(e){}C.applyForm(nh,idx);nh.sp=bpStart(nh);log(`${u.name}と${nh.name}が入れ替わった！`);SFX.sel();list[i]=nh;refresh();await wait(250);continue;}
   cmds.set(u,ch);i++;}
@@ -375,4 +380,4 @@ autoPick=function(u){if(!B||!B.rs)return{sk:ATK(u),t:aliveE()[0]};
 repOK=function(u){const L=LASTA[u.id];if(!L||!L.sk)return null;let s=L.sk;if(s.basic)return s.bn&&ALTATK(u)&&ALTATK(u).bn===s.bn?ALTATK(u):ATK(u);if(s.k==='item'||s.t==='ally'||s.ougi)return null;
  if(!(u.rsSet||[]).some(k=>SK[k]===s))return null;if(!usable(u,s)&&!DEV())return null;return s;};
 
-return{effs,sumE,cnd,isDmg,dying,banner,awLeft,bpStart,bpReg,buildOrder,heroExec,inputPhase,psEach,lpLose,usable};})();
+return{prep,actN,rollHero,effs,sumE,cnd,isDmg,dying,banner,awLeft,bpStart,bpReg,buildOrder,heroExec,inputPhase,psEach,lpLose,usable};})();

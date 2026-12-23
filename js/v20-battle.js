@@ -290,7 +290,7 @@ async function support(u,sk){u.sp-=sk.sp||0;log(`${u.name}の<b>${sk.n}</b>！`)
  /* ボスの激昂：HP40%を切ると一度だけ攻撃・魔力+25% */
  if(e.boss&&!e._rage&&e.hp<e.mhp*.4){e._rage=1;addSt(e,'enrage',25,99);B.shake=10;log(`${e.name}は<b>激昂した</b>！ 攻撃と魔力が上がった（ノアのディスペル・ライトで消せる）`);SFX.warn();try{const[x,y]=midOf(e);fx('ring',x,y,'#ff5a3a',{r1:26,dur:420,thick:2});}catch(x){}refresh();await wait(650);}
  /* 一部の敵は仲間を鼓舞する */
- if(!e.boss&&RALLY.includes(e.kind)&&!e.charging&&Math.random()<.18&&!aliveE().every(x=>hasSt(x,'atk'))){e.turn++;log(`${e.name}は<b>仲間を鼓舞した</b>！（攻撃+20%）`);
+ if(!e.boss&&RALLY.includes(e.kind)&&!e.charging&&(e._pl&&e._pl[0]?e._pl[0].k==='rally':Math.random()<.18)&&!aliveE().every(x=>hasSt(x,'atk'))){if(e._pl)e._pl.shift();e.turn++;log(`${e.name}は<b>仲間を鼓舞した</b>！（攻撃+20%）`);
   try{const[x,y]=midOf(e);fx('ring',x,y,'#ff8a5a',{r1:18});}catch(x){}aliveE().forEach(x=>addSt(x,'atk',20,3));SFX.warn();setCT(e);refresh();await wait(600);return;}
  B._fx20=new Set();const r=await _et(e);await drain(B.cq20);return r;};}
 
@@ -309,4 +309,4 @@ async function support(u,sk){u.sp-=sk.sp||0;log(`${u.name}の<b>${sk.n}</b>！`)
 /* 装備の評価：武器パッシブ分を少し加点 */
 {const _sc=score;score=function(it,id){const s=_sc(it,id);return wpOf(it)?s+6*(it.rar||1):s;};}
 
-return{PS,CPS,WPS,LSK,NSK,STN,charPS,wpOf,wpText,unitPS,addSt,clearSt,stsOf,isBuff,tickSts,CP_LV,clrDown,clrAil};})();
+return{RALLY,PS,CPS,WPS,LSK,NSK,STN,charPS,wpOf,wpText,unitPS,addSt,clearSt,stsOf,isBuff,tickSts,CP_LV,clrDown,clrAil};})();

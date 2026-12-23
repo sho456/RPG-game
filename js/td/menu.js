@@ -33,7 +33,7 @@ function map(){build();try{TD0();}catch(e){}const cur=TDD.CH.filter(chOpen).pop(
   return`<li class="${ok?'':'lock'}${me?' next':''}${n?' done':''}"><button data-a="stage" data-v="${id}" ${ok?'':'disabled'}><span class="no">${S.boss?'◆':i+1}</span>
   <span class="tx"><b>${ok?esc(S.name):'？？？'}</b><small>Lv${S.lv}</small></span>
   ${S.join&&ok&&!(G.members||[]).includes(S.join)?`<img class="jn" src="${pic(S.join,S.join,0,30)}" alt="加入：${esc(HB[S.join].name)}">`:''}
-  <span class="ss">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}${ok&&n<3?'<i class="ic-stone" title="星 3 の報酬：錬磨石"></i>':''}</span></button></li>`;}).join('')}</ol>`);
+  <span class="ss">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}${ok&&n<3?'<i class="ic-stone" title="星 3 の報酬：錬磨石"></i>':''}</span></button></li>`;}).join('')}</ol>${HOME.nav('def')}`);
  try{skyArt(root.querySelector('.tdm-sky'),C.th);}catch(e){}tabSee();}
 const tabInf=()=>infOpen()?`<button class="inf${tab==='inf'?' on':''}" data-a="tab" data-v="inf"><small>∞</small>${esc(TDD.STAGE[TDD.INF].name)}</button>`:'';
 function infMap(){const S=TDD.STAGE[TDD.INF],b=best();
@@ -41,7 +41,7 @@ function infMap(){const S=TDD.STAGE[TDD.INF],b=best();
  <nav class="tdm-tabs">${TDD.CH.map(c=>`<button data-a="tab" data-v="${c.id}">${'<small>'+esc(c.ch)+'</small>'+esc(c.n)}</button>`).join('')}${tabInf()}</nav>
  <section class="tdm-ch"><canvas class="tdm-sky" width="360" height="96"></canvas><div class="tdm-cht"><small>∞</small><b>${esc(S.name)}</b></div></section>
  <ol class="tdm-road"><li class="next${b?' done':''}"><button data-a="stage" data-v="${TDD.INF}"><span class="no">∞</span><span class="tx"><b>${esc(S.name)}</b><small>Lv${S.lv}〜</small></span>
- <span class="tdm-best" title="到達の最高"><i class="ic-tower"></i>${b}</span></button></li></ol>`);
+ <span class="tdm-best" title="到達の最高"><i class="ic-tower"></i>${b}</span></button></li></ol>${HOME.nav('def')}`);
  try{skyArt(root.querySelector('.tdm-sky'),S.th);}catch(e){}tabSee();}
 /* 選んでいるタブ（塔が開いていれば塔のタブ）を横スクロールの中で見える位置へ */
 function tabSee(){try{const n=root.querySelector('.tdm-tabs'),b=n.querySelector('.inf')||n.querySelector('.on');if(b)n.scrollLeft=Math.max(0,b.offsetLeft-n.clientWidth+b.offsetWidth+10);}catch(e){}}
@@ -49,19 +49,28 @@ function skyArt(c,th){const st={S:{W:900,th}};
  const b=TDBG.make(st,360),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(b.sky,40,0,360,236,0,0,360,236);g.drawImage(b.far,-40,-70);g.drawImage(b.mid,-20,-60);
  const gr=g.createLinearGradient(0,40,0,96);gr.addColorStop(0,'rgba(18,19,42,0)');gr.addColorStop(1,'rgba(18,19,42,1)');g.fillStyle=gr;g.fillRect(0,0,360,96);}
 /* ---------- 出撃準備 ---------- */
+/* 仲間の技・通常攻撃の属性のうち、出てくる敵の弱点を突けるもの（ver0.68） */
+const kindsOf=S=>S.inf?[...S.pool,...S.bosses]:[...new Set(STG.wavesOf(S).flat())];
+function hitEl(h,kinds){const W=new Set(kinds.flatMap(k=>(ED[k]&&ED[k].weak)||[])),E=new Set();try{for(const x of TDD.skills(h))if(x.on&&SK[x.k]&&(SK[x.k].k==='phys'||SK[x.k].k==='mag'))for(const e of[SK[x.k].el,SK[x.k].el2])if(e)E.add(e);const b=ATK({id:h,side:0});if(b&&b.el)E.add(b.el);}catch(e){}return[...E].filter(e=>W.has(e));}
+/* おまかせ：Lv を基準に、弱点を突ける敵の数（ボスは 3 倍）と役割の散らばり（守り・回復を 1 人ずつ）で 4 人 */
+function bestDeck(id){const S=TDD.STAGE[id],K=kindsOf(S),L=(G.members||[]).filter(h=>TDD.HERO[h]&&G.h[h]),D=[];
+ const val=h=>{const E=hitEl(h,K),r=TDD.HERO[h].role,lv=G.h[h].lv,n=K.reduce((a,k)=>a+((ED[k].weak||[]).some(e=>E.includes(e))?(ED[k].boss?3:1):0),0)/K.reduce((a,k)=>a+(ED[k].boss?3:1),0);
+  const R=D.map(x=>TDD.HERO[x].role),same=R.filter(x=>x===r).length;return lv*(1+.25*n)+Math.max(6,S.lv*.2)*((r==='heal'||r==='guard')&&!same?1:0)-Math.max(5,S.lv*.2)*same;};
+ while(D.length<PMAX&&D.length<L.length){D.push(L.filter(h=>!D.includes(h)).sort((a,b)=>val(b)-val(a))[0]);}
+ const o=['guard','blade','special','shot','spell','aid','heal'];return D.sort((a,b)=>o.indexOf(TDD.HERO[a].role)-o.indexOf(TDD.HERO[b].role));}
 const PMAX=4;/* 出撃する仲間（コマンド戦闘は 4 人まで） */
 function prep(id){const S=TDD.STAGE[id];if(!S||(S.inf?!infOpen():!open(id)))return map();cur=id;const C=S.inf?{ch:'∞',n:S.name}:chOf(id);TD0();
  const mem=(G.members||[]).filter(h=>TDD.HERO[h]),deck=TDD.deckOf().filter(h=>mem.includes(h)).slice(0,PMAX);G.td.deck=deck;
  const W=S.inf?[]:STG.wavesOf(S),kinds=S.inf?[...S.pool,...S.bosses]:[...new Set(W.flat())],cnt=k=>W.reduce((a,w)=>a+w.filter(x=>x===k).length,0);
  const avg=deck.length?Math.round(deck.reduce((a,h)=>a+(G.h[h]?G.h[h].lv:1),0)/deck.length):1;
  show(`<header class="tdm-h"><button class="td-btn" data-a="map" aria-label="戻る">◀</button><b>出撃準備</b><span class="tdm-sum">${esc(C.ch)}</span></header>
- <section class="tdm-st"><h2>${S.boss?'<i class="bs">◆</i>':''}${esc(S.name)}</h2><canvas class="tdm-prev" width="360" height="90"></canvas>
+ <section class="tdm-ch pr68"><canvas class="tdm-sky tdm-prev" width="360" height="96"></canvas><div class="tdm-cht"><b>${S.boss?'<i class="bs">◆</i>':''}${esc(S.name)}</b></div>
  <div class="tdm-tags">${avg<S.lv&&typeof UNIT!=='undefined'?`<button class="lv warn" data-a="grow" title="推奨 Lv${S.lv}・平均 Lv${avg}">Lv${S.lv} ↑</button>`:`<span class="lv" title="推奨 Lv${S.lv}">Lv${S.lv}</span>`}<span title="WAVE">≋ ${S.inf?'∞':W.length}</span>${S.inf?`<span class="tdm-best" title="到達の最高"><i class="ic-tower"></i>${best()}</span>`:''}</div></section>
  <ul class="tdm-foes">${kinds.map(k=>{const e=ED[k];if(!e)return'';const boss=!!e.boss;return`<li><img src="${pic(e.spr||(TDD.SPRALT||{})[k]||k,k,1,28)}" alt=""><span class="tx"><b>${boss?'<i class="bs">◆</i>':''}${esc(e.name)}</b></span><span class="wk">${(e.weak||[]).slice(0,2).map(el=>`<i style="--c:${ELC[el]}">${el}</i>`).join('')}</span>${S.inf?'':`<span class="n">×${cnt(k)}</span>`}</li>`;}).join('')}</ul>
   <div class="tdm-pool">${mem.map(h=>{const on=deck.includes(h),lv=G.h[h]?G.h[h].lv:1;
   return`<button class="${on?'on':''}" data-a="pick" data-v="${h}"><img src="${pic(h,h,0,40)}" alt=""><span class="r" style="background:${TDD.ROLE[TDD.HERO[h].role].col}"></span>
-  <b>${esc(HB[h].name)}</b><small>Lv${lv}</small>${on?`<i class="k">${deck.indexOf(h)+1}</i>`:''}</button>`;}).join('')}</div>
- <div class="tdm-go"><button class="td-btn on" data-a="go" data-v="${id}" ${deck.length?'':'disabled'}>出撃</button></div>`);
+  <span class="hit">${hitEl(h,kinds).slice(0,3).map(el=>`<i style="--c:${ELC[el]}">${el}</i>`).join('')}</span><b>${esc(HB[h].name)}</b><small>Lv${lv}</small>${on?`<i class="k">${deck.indexOf(h)+1}</i>`:''}</button>`;}).join('')}</div>
+ <div class="tdm-go"><button class="td-btn" data-a="best" ${mem.length>1?'':'disabled'}>おまかせ</button><button class="td-btn" data-a="grow">強化</button><button class="td-btn on" data-a="go" data-v="${id}" ${deck.length?'':'disabled'}>出撃</button></div>`);
  try{skyArt(root.querySelector('.tdm-prev'),S.th||C.th||'ash');}catch(e){console.error(e);}}
 /* ---------- 会話 ---------- */
 function talk(lines,done){if(!lines||!lines.length)return done();let i=0;build();
@@ -99,6 +108,7 @@ function after(id,next){if(TDD.STAGE[id]&&TDD.STAGE[id].inf){STG.hide();tab='inf
 function onClick(e){const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
  if(a==='grow'){const id=cur;root.classList.add('hide');UNIT.open(null,()=>prep(id));return;}
  if(a==='home')close();else if(a==='map')map();else if(a==='tab'){tab=v;map();}else if(a==='stage')prep(v);else if(a==='go')go(v);
+ else if(a==='best'){G.td.deck=bestDeck(cur);try{SFX.sel();save();}catch(x){}const y=root.scrollTop;prep(cur);root.scrollTop=y;}
  else if(a==='pick'){const d=G.td.deck||[];const i=d.indexOf(v);if(i>=0){if(d.length>1)d.splice(i,1);}else if(d.length<PMAX)d.push(v);G.td.deck=d;const y=root.scrollTop;prep(cur);root.scrollTop=y;}}
 /* ---------- 入口：ホーム右の縦メニューに「出撃」・index.html#td ---------- */
 {const _tm=townMenu;townMenu=function(){const r=_tm.apply(this,arguments);try{const R=document.querySelector('#labels .h22right');
@@ -107,4 +117,4 @@ function onClick(e){const b=e.target.closest('[data-a]');if(!b||b.disabled)retur
 function boot(){if(location.hash!=='#td')return;const go2=()=>{if(typeof SPX==='undefined'||!SPX.ready)return setTimeout(go2,300);
  try{if(typeof G==='undefined'||!G){const s=loadSave();G=migrate(s||newGame());}const ov=document.querySelector('#ov');if(ov)ov.classList.add('hide');townMenu();}catch(e){console.error(e);}map();};go2();}
 addEventListener('load',boot);
-return{map,prep,after,cleared,chOf,talk,close,settle};})();
+return{pending:()=>!!pend||pendEnd,map,prep,pic,bestDeck,after,cleared,chOf,talk,close,settle};})();

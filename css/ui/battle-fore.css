@@ -1,0 +1,54 @@
+/* ===== 戦闘の先読み（js/battle/foresee.js の #fr68）と、コマンド欄の 4 人の顔（js/rs/ui.js の .tm68） ===== */
+#fr68{position:absolute;inset:0;pointer-events:none}
+#fr68.off{display:none}
+.f68{position:absolute;left:0;top:0;will-change:transform}
+.f68 .b{position:relative;height:5px;background:#12061a;box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px rgba(255,255,255,.22);overflow:hidden}
+.f68 .b i,.f68 .b s,.f68 .b u{position:absolute;top:0;bottom:0;left:0;width:0}
+.f68 .b i{background:#e5484d;transition:width .25s}
+.f68.h .b{height:4px}.f68.h .b i{background:#6fdc7f}.f68.h.low .b i{background:var(--tk-life)}
+.f68 .b s{background:#8a5414}
+.f68 .b u{background:var(--tk-star);animation:fr68 .7s ease-in-out infinite alternate}
+@keyframes fr68{to{opacity:.35}}
+.f68>em{display:none;position:absolute;left:100%;top:-6px;margin-left:5px;width:16px;height:16px}
+.f68.ko>em{display:block}
+.f68>em svg{width:16px;height:16px;fill:var(--tk-star);filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 2px #000)}
+/* 予告の札 */
+.f68 .p{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:4px}
+.f68 .c{display:flex;align-items:center;gap:3px;height:26px;padding:0 4px 0 5px;background:var(--tk-night);box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px #a8485a;border-radius:var(--tk-r)}
+.f68 .c svg{width:15px;height:15px;fill:var(--c);flex:none}
+.f68 .c img{width:22px;height:22px;image-rendering:pixelated;margin:0 -2px 0 0}
+.f68 .c.charge,.f68 .c.rally,.f68 .c.sum{box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-lamp)}.f68 .c.charge svg,.f68 .c.rally svg,.f68 .c.sum svg{fill:var(--tk-lamp)}
+.f68 .c.stun{box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-void)}.f68 .c.stun svg{fill:var(--tk-ink-2)}
+.f68 .c.big{background:#7a1626;box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-notice);animation:fr68b .6s steps(2) infinite}.f68 .c.big svg{fill:#fff}
+@keyframes fr68b{50%{background:#b8263a}}
+/* WAVE の印（TURN の右） */
+#bt22 .b22rt .wv68{display:inline-flex;align-items:center;gap:4px;margin-left:10px}
+.wv68 i{width:8px;height:8px;background:transparent;box-shadow:0 0 0 1px var(--tk-ink-2);transform:rotate(45deg)}
+.wv68 i.ok{background:var(--tk-ink-2)}.wv68 i.on{background:var(--tk-lamp);box-shadow:0 0 0 1px var(--tk-star)}.wv68 i.bs{width:10px;height:10px;box-shadow:0 0 0 1px var(--tk-notice)}.wv68 i.bs.on{background:var(--tk-notice)}
+.wv68 b{color:var(--tk-star)}
+/* 4 人の顔 */
+.tm68{display:flex;align-items:flex-end;gap:5px;flex:none}
+.tm68 button{position:relative;width:32px;height:40px;padding:0;border:0;background:none;cursor:default}
+.tm68 button.on{width:42px;height:48px}
+.tm68 img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;background:#0c1828;box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px rgba(160,240,220,.3);opacity:.72}
+.tm68 .on img{opacity:1;box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--ec,var(--tk-lamp));background:#24405a}
+.tm68 .ok{cursor:pointer}.tm68 .ok img{opacity:1}
+.tm68 .ok::after{content:"";position:absolute;right:-2px;top:-3px;width:14px;height:14px;background:var(--tk-lamp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='%2307071a' stroke-width='2.2'/%3E%3C/svg%3E");box-shadow:0 0 0 1px var(--tk-shade)}
+.tm68 .ng img{filter:grayscale(1) brightness(.5)}
+.tm68 i,.tm68 s{position:absolute;left:0;right:0;height:3px;bottom:3px;background:linear-gradient(90deg,#6fdc7f var(--r),#2a0e14 var(--r))}
+.tm68 s{height:2px;bottom:0;background:linear-gradient(90deg,var(--tk-lamp) var(--g),#1c2440 var(--g))}.tm68 s.f{background:var(--tk-star);box-shadow:0 0 4px var(--tk-lamp)}
+.tm68 .low i{background:linear-gradient(90deg,var(--tk-life) var(--r),#2a0e14 var(--r))}
+.tm68 em{position:absolute;left:-3px;top:-4px;min-width:14px;height:14px;padding:0 2px;display:grid;place-items:center;font:800 10px/14px var(--tk-font);color:#fff;background:#d2304a;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.tm68 em.big{background:var(--tk-notice);animation:fr68 .4s steps(2) infinite alternate}
+.c38h{align-items:flex-end}
+.c38h .nm{align-self:center;align-items:flex-start;gap:4px}
+.c38h .nm b{white-space:nowrap}
+/* 技の対象の点 */
+.sc68{flex:none;display:flex;gap:2px;width:22px;justify-content:center}
+.sc68 i{width:5px;height:5px;background:#ff9aa8;transform:rotate(45deg)}.sc68.fr i{background:#8ff0a8}
+/* 戦闘中のメニューの撤退 */
+.cfr.ret38{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cfr.ret38 .sure{background:var(--tk-notice)!important;color:var(--tk-shade)!important}
+@media (max-width:380px){.tm68{gap:4px}.tm68 button{width:28px;height:36px}.tm68 button.on{width:36px;height:42px}.c38h .aw{width:74px}.c38h .nm b{font-size:15px}}
+@media (max-height:700px){.c38p{gap:3px;padding-top:4px}.c38l{gap:3px}.c38l .r{min-height:34px}.c38s span{height:21px}.c38s em,.c38s b{line-height:21px}.c38f button{height:26px}.tm68 button.on{width:36px;height:42px}}
+@media (prefers-reduced-motion:reduce){.f68 .b u,.f68 .c.big,.tm68 em.big{animation:none}}

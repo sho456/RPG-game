@@ -32,7 +32,7 @@ const holder=uid=>{for(const id of G.members||[]){const e=G.h[id]&&G.h[id].eq;if
 function list(){const L=byRole();
  return`<header class="un-h"><button class="td-btn" data-a="home" aria-label="戻る">◀</button><b>仲間</b><span class="un-sum">${xpI}${fm(stk())}</span></header>
  <ul class="un-grid">${L.map(id=>{const d=TDD.HERO[id],R=TDD.ROLE[d.role],s=stats(id);
-  return`<li><button data-a="pick" data-v="${id}"><span class="r" style="background:${R.col}"></span><img src="${pic(id,52)}" alt=""><b>${esc(HB[id].name)}</b><span class="mt"><em>Lv${G.h[id].lv}</em></span>${GROW.can(id)?'<i class="un-dot"></i>':''}</button></li>`;}).join('')}</ul>`;}
+  return`<li><button data-a="pick" data-v="${id}"><span class="r" style="background:${R.col}"></span><img src="${pic(id,52)}" alt=""><b>${esc(HB[id].name)}</b><span class="mt"><em>Lv${G.h[id].lv}</em></span>${GROW.can(id)?'<i class="un-dot"></i>':''}</button></li>`;}).join('')}</ul>${back?'':HOME.nav('party')}`;}
 /* ---------- 装備：付け替えたときの戦闘の能力（攻・HP・防）の増減 ---------- */
 function trial(id,sl,uid){const h=G.h[id],old=h.eq[sl];h.eq[sl]=uid;let s;try{s=stats(id);}finally{h.eq[sl]=old;}return s;}
 const DK=[['atk','攻'],['hp','HP'],['def','防']];

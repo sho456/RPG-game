@@ -22,7 +22,7 @@ function put(host,cls,u,side,before){if(!host)return;let el=host.querySelector('
   el.addEventListener('click',e=>{e.stopPropagation();open(el._u);});if(before)host.insertBefore(el,before);else host.appendChild(el);}
  el._u=u;const sg=S.map(s=>s.k+s.v+(s.el||'')+s.t).join(',');if(el._sg!==sg){el._sg=sg;el.innerHTML=row(S,side);}}
 function tick(){if(scene!=='battle'||!B||B.over)return;
- const h=$('#cmd .c38h');if(h&&B.cur&&B.cur.side===0){const fc=h.querySelector('.fc');put(h,'bst-cmd',B.cur,'h',fc?fc.nextSibling:null);}
+ const h=$('#cmd .c38h .nm');if(h&&B.cur&&B.cur.side===0)put(h,'bst-cmd',B.cur,'h',null);/* 名前の下（ver0.68） */
  const tg=$('#bt22 .b22tg');if(tg){const t=B.tgt&&B.tgt.alive?B.tgt:aliveE()[0];put(tg,'bst-foe',t,'e',null);}}
 /* 専用のタブ：味方／敵。キャラごとの効果の一覧 */
 function open(u){if(!B||!u)return;

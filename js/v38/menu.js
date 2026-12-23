@@ -5,7 +5,7 @@
  ・版表示・お知らせ・遊び方 */
 'use strict';
 const V38M=(()=>{
-const VER='ver0.67';
+const VER='ver0.68';
 const app=$('#app');
 /* ---------- ホーム ---------- */
 {const _tm=townMenu;townMenu=function(m){_tm(m);try{const L=$('#labels');if(!L)return;const left=L.querySelector('.h22left');if(left)left.remove();
@@ -14,12 +14,19 @@ const app=$('#app');
  }catch(e){console.error(e);}};}
 
 /* ---------- 戦闘中のメニュー：撤退 ---------- */
-{const _co=cfgOpen;cfgOpen=function(back){_co(back);try{if(scene!=='battle'||!B||B.over||!B.opts||!B.opts.quest)return;const box=$('#sheet .cfb');if(!box||box.querySelector('[data-a="ret38"]'))return;
-  box.insertAdjacentHTML('beforeend',`<div class="cfr ret38"><label>クエストから撤退<small>ここまでに得た報酬は持ち帰る</small></label><button class="tbtn" data-a="ret38">撤退する</button></div>`);
-  SACT.ret38=()=>{try{V31Q.retreat();}catch(e){console.error(e);}};}catch(e){console.error(e);}};}
+/* ver0.68：設定の一番上に「撤退」「最初から」（2 回タップで決定）。以前の撤退は、消えた V31Q を呼んでいて動かなかった */
+{const _co=cfgOpen;cfgOpen=function(back){_co(back);try{if(scene!=='battle'||!B||B.over||!B.opts||!B.opts.stg)return;const box=$('#sheet .cfb');if(!box||box.querySelector('.ret38'))return;
+  box.insertAdjacentHTML('afterbegin',`<div class="cfr ret38"><button class="tbtn" data-a="ret38">撤退</button><button class="tbtn" data-a="redo68">最初から</button></div>`);
+  const act=(k,again)=>{SACT[k]=()=>{const b=box.querySelector(`[data-a="${k}"]`);if(!b.classList.contains('sure')){box.querySelectorAll('.ret38 .sure').forEach(x=>{x.classList.remove('sure');x.textContent=x.dataset.t;});b.dataset.t=b.textContent;b.classList.add('sure');b.textContent='もう一度タップ';return;}ovClose();STG.quit(again);};};act('ret38',false);act('redo68',true);}catch(e){console.error(e);}};}
 
 /* ---------- 版表示・お知らせ・遊び方 ---------- */
-const NEWS=`<div class="nt n38"><b>${VER}</b>　演出専用画面・セレスの技と術の演出<br><small>`+
+const NEWS=`<div class="nt n38"><b>${VER}</b>　先読みの戦い・画面のつながり<br><small>`+
+ `・敵の次の行動と狙いが、敵の横の札で見えるように（剣＝単体・三本＝全体・砂時計＝溜め・赤＝大技）。挑発すれば必ず引き受ける<br>`+
+ `・選んだ技で減る HP を敵の帯に表示。先に決めた仲間の分も重なり、倒せるなら髑髏の印<br>`+
+ `・コマンド欄に 4 人の顔。HP・星臨・狙われている印がひと目で分かり、✓ をタップするとその仲間から選び直せる<br>`+
+ `・WAVE の印、技の対象の印（1 体／全体）、行動中の HP の帯<br>`+
+ `・どの画面からでも下のタブで行き来。出撃準備におまかせ編成と「弱点を突ける仲間」の印。結果から強化・再挑戦・次へ<br>`+
+ `・不具合の修正：タイトルから始められない・続けられない／戦闘中の撤退が効かない<br></small></div><div class="nt"><b>ver0.67</b>　演出専用画面・セレスの技と術の演出<br><small>`+
  `・奥義と星臨は暗転して専用の画面へ。使う味方と相手だけが向かい合い、数字もその画面で見せ切ってから戻る<br>`+
  `・セレスの技・術を作り直し：刻の矢＝時計の針が矢に・遅延の砂＝大きな砂時計・クロノスロウ＝足元の時計の陣と下向きの山形・加速の刻＝金の陣と上向きの山形<br>`+
  `・星臨のカットインを新しい星臨の絵に<br></small></div><div class="nt"><b>ver0.66</b>　2D-HD の戦闘画面<br><small>`+
@@ -163,15 +170,20 @@ const NEWS=`<div class="nt n38"><b>${VER}</b>　演出専用画面・セレス�
  `・<b>連続戦闘</b>：敵を全滅させると自動で次の戦闘へ。撤退は戦闘中のメニュー（≡）から<br>`+
  `・オーバードライブ・連携・共鳴技・ジョブは廃止しました（ジョブの技はキャラの技・術に、育成は能力値とアビリティに統合）</small></div>`;
 document.addEventListener('click',()=>{setTimeout(()=>{try{const o=document.querySelector('.nw22');if(o&&!o.querySelector('.n38')){const d=document.createElement('div');d.innerHTML=NEWS;const h=o.querySelector('.nh');h?h.after(d.firstChild):o.prepend(d.firstChild);}}catch(e){}},0);},true);
-try{TIPS.how=['遊び方',['<b>灯都</b>で準備 → <b>出撃</b>でクエストへ。戦闘が続くクエストは、敵を全滅させると自動で次の戦闘に進む。灯都に戻るとHP・LPが全回復＆自動セーブ。',
- '戦闘：ターンの始めに味方全員の行動を選ぶ。技・術は<b>BP</b>を使う。弱点の属性を突くと大ダメージ。'+SEIRIN.g+'100%で<b>'+SEIRIN.n+'</b>（行動を消費しない）。',
- '<b>HP</b>が0で気絶し<b>LP</b>が1減る。LPが残っていれば回復術で復活できる。LPが0になるとその戦闘では復活できない。',
- '育成：<b>編成</b>から装備・技・術セット・<b>陣形</b>。<b>星詠み</b>で星盤。']];}catch(e){}
+/* ver0.68：いまの画面と操作に合わせて書き直した（1 枚 1 つの話だけ） */
+try{TIPS.town=['灯都ルミナス',['大きな金色のボタンが<b>次の目的地</b>。迷ったらここから出撃。','下のタブで<b>出撃・仲間・強化・鍛冶・持ち物</b>を行き来できる。進み具合は自動でセーブされる。']];
+TIPS.battle=['戦闘のしかた',['ターンの始めに全員の技を選ぶ。<b>技をタップ、もう一度タップで決定</b>。<b>敵をタップ</b>で狙いを変えられる。','敵の横の札は<b>次の行動</b>と<b>狙われている仲間</b>。赤い札の大技が来る前に、倒す・守る・<b>挑発</b>で引き受ける。','敵の帯の光る部分が、その技で減る HP。<b>弱点</b>を突けば 1.7 倍。左上に並ぶ印で、当てるたびに分かっていく。']];
+TIPS.awake=[SEIRIN.n+'できる！',[`ゲージが 100% になった。光る<b>${SEIRIN.n}</b>ボタンで発動。<b>行動を消費しない</b>ので、そのまま技を選べる。`,`${SEIRIN.n}の間だけ、1 度きりの<b>奥義</b>が使える。`]];
+TIPS.how=['遊び方',['<b>出撃</b> → ステージを選ぶ → 仲間 4 人で WAVE を勝ち抜く。HP・LP は戻ると全回復し、自動でセーブされる。',
+ '技・術は <b>BP</b> を使う。毎ターン回復するので、弱い技で貯めて強い技を撃つ。弱点を突くと 1.7 倍。',
+ '<b>HP</b> が 0 で気絶し <b>LP</b> が 1 減る。LP が残っていれば回復術で復活できる。',
+ '星 3 つ＝勝利・全員無事・規定ターン以内。得た<b>経験値</b>は「強化」で好きな仲間に使う。']];
+delete TIPS.awake2;delete TIPS.map;delete TIPS.field;delete TIPS.party;}catch(e){}
 /* タイトル（ver0.44）：遊び方は出さない。最初は「TAP TO START」だけで、画面をタップすると「はじめから／つづきから」が出る */
 function titleTap(){const ov=$('#ov');if(!ov)return;['#howto','#hw','#ttap'].forEach(q=>{const e=ov.querySelector(q);if(e)e.remove();});
  const tm=ov.querySelector('#tm');if(!tm||ov.querySelector('#tap44'))return;tm.classList.add('hid44');
  const t=document.createElement('div');t.id='tap44';t.textContent='TAP TO START';ov.appendChild(t);
- const go=e=>{if(e.target.closest('.tfoot,button'))return;ov.removeEventListener('click',go,true);t.remove();tm.classList.remove('hid44');tm.classList.add('in44');try{SFX.sel();}catch(x){}e.stopPropagation();};
+ const go=e=>{if(e.target.closest('.tfoot,button'))return;ov.removeEventListener('click',go,true);t.remove();try{tm._main&&tm._main();}catch(x){console.error(x);}/* 章の名前（TDD）が読めてから作り直す */tm.classList.remove('hid44');tm.classList.add('in44');try{SFX.sel();}catch(x){}e.stopPropagation();};
  ov.addEventListener('click',go,true);}
 {const _t=title;title=function(){_t();const v=$('#verL');if(v)v.textContent=VER;try{titleTap();}catch(e){console.error(e);}};const v=$('#verL');if(v)v.textContent=VER;try{titleTap();}catch(e){}}
 try{document.title='アストラル・ブレイカー '+VER;}catch(e){}
