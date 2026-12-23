@@ -1,0 +1,35 @@
+/* ===== 強化の画面（js/ui/growth.js の #grow）。色・角・影は tokens.css の値だけ。仲間画面 #unit と同じ文法 ===== */
+#grow{position:fixed;inset:0;z-index:902;overflow-y:auto;background:var(--tk-night);color:var(--tk-ink);font-family:var(--tk-font);
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font-variant-numeric:tabular-nums}
+#grow.hide{display:none}
+#grow button{font-family:inherit;color:inherit;cursor:pointer;border:0}
+.gr-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 10px;height:44px;background:var(--tk-night-2);box-shadow:var(--tk-drop)}
+.gr-h>b{flex:1;font-family:var(--tk-disp);font-size:var(--tk-fs-l)}
+.gr-b{min-width:40px;height:32px;border-radius:var(--tk-r);background:var(--tk-night-3);box-shadow:var(--tk-frame);font-size:var(--tk-fs-m);font-weight:700}
+.gr-sum{display:flex;align-items:center;gap:5px;font-size:var(--tk-fs-l);font-weight:700;color:var(--tk-star)}
+.gr-xp{display:inline-block;width:10px;height:12px;background:var(--tk-star);clip-path:polygon(50% 0,100% 45%,64% 45%,64% 100%,36% 100%,36% 45%,0 45%)}
+.gr-hero{display:flex;align-items:stretch;margin:12px 10px 0;background:var(--tk-night-2);box-shadow:var(--tk-frame)}
+.gr-role{width:6px;flex:none}
+.gr-pv{width:42%;height:min(26vh,200px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.gr-pv img{height:min(22vh,170px);image-rendering:pixelated;object-fit:contain}
+.gr-id{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 12px 0 4px}
+.gr-id>b{font-family:var(--tk-disp);font-size:var(--tk-fs-xl)}
+.gr-lv strong{font-size:var(--tk-fs-xxl);font-weight:900;margin-left:4px}
+.gr-lv em{font-style:normal;font-size:var(--tk-fs-m);color:var(--tk-ink-2)}
+.gr-bar{height:8px;background:var(--tk-night);box-shadow:var(--tk-frame)}
+.gr-bar i{display:block;height:100%;background:var(--tk-lamp)}
+.gr-ups{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 10px 0}
+.gr-up{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--tk-r);background:transparent;color:var(--tk-void)!important;box-shadow:0 0 0 1px var(--tk-void)}
+.gr-up b{font-size:var(--tk-fs-xl);font-weight:900}
+.gr-up span{display:flex;align-items:center;gap:4px;font-size:var(--tk-fs-s)}
+.gr-up .gr-xp{background:currentColor}
+.gr-up.ok{background:var(--tk-night-3);color:var(--tk-ink)!important;box-shadow:var(--tk-frame),var(--tk-drop)}
+.gr-up.ok:first-child{background:var(--tk-lamp);color:var(--tk-shade)!important;box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-lamp-deep)}
+.gr-grid{list-style:none;margin:14px 10px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gr-grid button{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:var(--tk-r);background:var(--tk-night-2);box-shadow:var(--tk-frame);padding:0 0 6px;overflow:hidden}
+.gr-grid button.sel{box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-lamp)}
+.gr-grid .r{align-self:stretch;height:4px}
+.gr-grid img{height:44px;margin-top:6px;image-rendering:pixelated;object-fit:contain}
+.gr-grid b{font-family:var(--tk-disp);font-size:var(--tk-fs-xs)}
+.gr-grid em{font-style:normal;font-size:var(--tk-fs-xs);color:var(--tk-ink-2)}
+.gr-dot{position:absolute;top:8px;right:6px;width:8px;height:8px;border-radius:var(--tk-r-round);background:var(--tk-notice)}

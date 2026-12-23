@@ -1,0 +1,21 @@
+/* ===== 鍛冶屋の画面（js/ui/smith.js と対）。共通の枠・格子・帯・ボタンは css/ui/inv.css の .fc-* ===== */
+#fac.smi .fc-bt.go span{display:flex;align-items:center;gap:3px}
+#fac.smi .fc-bt.go .sh{color:var(--tk-life)}
+.fc-pick{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fc-pick>.fc-t{width:76px;flex:none}
+.fc-ops{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fc-op{min-height:38px;padding:4px 10px;text-align:left;font-size:var(--tk-fs-m);font-weight:700;background:var(--tk-night-3);box-shadow:var(--tk-frame),var(--tk-drop)}
+.fc-op:disabled{background:transparent;color:var(--tk-void);box-shadow:0 0 0 1px var(--tk-void);cursor:default}
+.fc-op.on{background:var(--tk-lamp);color:var(--tk-shade);box-shadow:0 0 0 1px var(--tk-shade),0 0 0 2px var(--tk-lamp-deep);display:flex;align-items:center}
+.fc-cur{display:flex;align-items:center;gap:10px;flex:1}.fc-cur .fc-t{width:76px;flex:none}.fc-cur .fc-op{flex:1}
+.fc-rows{display:flex;flex-direction:column;gap:8px}
+.fc-row{display:flex;align-items:center;gap:10px;padding:6px;background:var(--tk-night-2);box-shadow:var(--tk-frame)}
+.fc-row .fc-t{width:60px;flex:none}
+.fc-cost{display:flex;align-items:center;gap:12px;flex:1;justify-content:center;font-size:var(--tk-fs-m);font-weight:700;min-height:38px}
+.fc-cost span{display:flex;align-items:center;gap:4px}.fc-cost .sh{color:var(--tk-life)}
+.fc-socks{display:flex;gap:8px}
+.fc-sk{width:52px;height:52px;display:grid;place-items:center;padding:0;color:var(--tk-void);background:transparent;box-shadow:0 0 0 1px var(--tk-void)}
+.fc-sk.on{background:var(--tk-night-3);box-shadow:var(--tk-frame)}
+.fc-sk .fc-ic{width:26px;height:26px}
+.fc-st{width:28px;height:28px;image-rendering:pixelated;flex:none}
+.fc-grid .fc-t.stn>img{width:56%;height:56%}

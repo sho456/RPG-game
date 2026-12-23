@@ -1,0 +1,222 @@
+/* ===== ver0.38 戦闘画面・編成画面・画面全体の整理 ===== */
+:root{--g38:#e9c46a;--g38l:#fff1c2;--n38:#0b1530;--p38:300px;--sl38:0px;--ez38:cubic-bezier(.22,.8,.24,1)}
+
+/* ==================== 戦闘：不要になった表示 ==================== */
+#app.v38[data-sc="battle"] #bp24,#app.v38 #rshud,#app.v38 .b22aw,#app.v38 #bt22 .b22rt span:nth-child(2){display:none !important}
+
+/* ==================== 戦闘：スライド（コマンド入力中は戦場ごと上へ） ==================== */
+#app.v38[data-sc="battle"] #cv,#app.v38[data-sc="battle"] #labels,#app.v38[data-sc="battle"] #pops,#app.v38[data-sc="battle"] #hl24,
+#app.v38[data-sc="battle"] #fx25,#app.v38[data-sc="battle"] #mk25,#app.v38[data-sc="battle"] #rt22{translate:0 0;transition:translate .5s var(--ez38)}
+#app.v38.in38[data-sc="battle"] #cv,#app.v38.in38[data-sc="battle"] #labels,#app.v38.in38[data-sc="battle"] #pops,#app.v38.in38[data-sc="battle"] #hl24,
+#app.v38.in38[data-sc="battle"] #fx25,#app.v38.in38[data-sc="battle"] #mk25,#app.v38.in38[data-sc="battle"] #rt22,#app.v38.in38[data-sc="battle"] #fr68{translate:0 var(--sl38);transition:translate .42s var(--ez38)}
+#app.v38[data-sc="battle"] #stage{background:#05070f}
+
+/* ==================== 戦闘：コマンド欄（RS 風） ==================== */
+#app.v38[data-sc="battle"] #cmd.c38{position:absolute;z-index:5;left:0;right:0;bottom:0;height:var(--p38);margin:0;padding:0 !important;display:block;overflow:visible;
+ opacity:1 !important;visibility:visible !important;pointer-events:auto !important;transform:translateY(105%) !important;transition:transform .38s var(--ez38) !important}
+#app.v38.in38[data-sc="battle"] #cmd.c38{transform:translateY(0) !important;transition:transform .42s var(--ez38) !important}
+#app.v38[data-sc="battle"] #cmd:not(.c38){display:none !important}
+.c38p{position:absolute;inset:0 0 calc(var(--sab,0px) + 56px) 0;display:flex;flex-direction:column;gap:5px;padding:7px max(8px,var(--sal,0px)) 6px max(8px,var(--sar,0px));
+ background:linear-gradient(180deg,rgba(18,58,62,.96),rgba(8,26,38,.97) 46px,rgba(5,14,26,.98));border-top:2px solid #6fe0c8;box-shadow:0 -6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.c38p::before{content:'';position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,transparent,#d8fff4,transparent);opacity:.8}
+.c38w{position:absolute;inset:0 0 56px;display:grid;place-items:center;color:#9fd8d0;background:rgba(5,14,26,.92)}
+/* 1 段目：顔・名前・星臨 */
+.c38h{display:flex;align-items:center;gap:8px;min-height:40px;animation:c38in .28s var(--ez38)}
+@keyframes c38in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.c38h .fc{width:40px;height:40px;image-rendering:pixelated;border:2px solid var(--ec,#8af);border-radius:6px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.25),rgba(0,0,0,.35));flex:none}
+.c38h .nm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.c38h .nm b{font-size:17px;font-weight:900;color:#fff;letter-spacing:.04em;text-shadow:0 1px 0 #000,0 0 6px rgba(0,0,0,.6)}
+.c38h .nm small{font-size:11px;color:#9fe8d8;font-weight:700}
+/* ver0.49：星臨のボタン＝金の宝珠の札。たまるまでは金の液が満ちていき、満タンで虹の縁が回って光が走る。星臨中は紫の星空 */
+.c38h .aw{position:relative;flex:none;width:86px;height:38px;border-radius:19px;border:0;padding:0;background:#0c1024;color:#d8dcf0;font:800 12px/1 inherit;overflow:hidden;cursor:pointer;isolation:isolate;
+ box-shadow:0 0 0 2px #6a5424,0 0 0 3px #1a1206,inset 0 2px 6px rgba(0,0,0,.8)}
+.c38h .aw i{position:absolute;inset:0;width:var(--g,0%);background:linear-gradient(180deg,#e8c060,#a87a20 55%,#6a4810);z-index:0;box-shadow:inset -2px 0 4px rgba(255,240,180,.5)}
+.c38h .aw b{position:relative;z-index:2;font-family:var(--cmd);font-size:13px;letter-spacing:.08em;text-shadow:0 1px 0 #000,0 0 4px rgba(0,0,0,.8)}
+.c38h .aw::before{content:"";position:absolute;inset:-40%;z-index:-1;opacity:0;background:conic-gradient(from 0deg,#ff7aa8,#ffd34a,#7affc8,#7ab8ff,#d08aff,#ff7aa8);animation:aws49 2.4s linear infinite}
+.c38h .aw.rdy{background:transparent;box-shadow:0 0 14px rgba(255,214,90,.95),0 0 28px rgba(255,180,60,.5);animation:pulse .8s infinite alternate}
+.c38h .aw.rdy::before{opacity:1}
+.c38h .aw.rdy i{inset:2px;width:auto;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#fffbe0 0%,#ffe27a 35%,#e0a020 70%,#8a5a08 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,60,0,.6)}
+.c38h .aw.rdy b{color:#3a1c00;font-size:16px;letter-spacing:.3em;padding-left:.3em;text-shadow:0 1px 0 #fff6d0,0 0 6px rgba(255,255,255,.8)}
+.c38h .aw.rdy::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 48%,transparent 62%);transform:translateX(-130%);animation:shn49 1.5s ease-in-out infinite;pointer-events:none}
+.c38h .aw.on{box-shadow:0 0 0 2px #e0c070,0 0 12px rgba(200,120,255,.8)}
+.c38h .aw.on i{width:100%;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 2px),radial-gradient(circle at 45% 80%,#ffe 0 1px,transparent 2px),linear-gradient(180deg,#6a3aa0,#2a0e50)}
+.c38h .aw.on b{color:#fff3b0}
+@keyframes aws49{to{transform:rotate(360deg)}}
+/* 2 段目：HP・LP・BP */
+.c38s{display:grid;grid-template-columns:1.55fr .9fr 1.25fr;gap:5px}
+.c38s span{position:relative;display:flex;align-items:baseline;gap:3px;height:24px;padding:0 7px;border-radius:3px;border:1px solid rgba(160,240,220,.35);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.25));overflow:hidden}
+.c38s em{font:italic 800 11px/24px var(--num,inherit);color:#9fe8d8;margin-right:2px}
+.c38s b{font:800 15px/24px var(--num,inherit);color:#fff;text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.85)}
+.c38s small{font-size:10px;color:#d8e2ee}
+.c38s .hp i{position:absolute;left:0;bottom:0;height:2px;width:var(--r);background:linear-gradient(90deg,#5adc7a,#b8ff9a)}
+.c38s .hp.dy{border-color:#ff6a6a}.c38s .hp.dy b{color:#ff8a8a}.c38s .hp.dy i{background:#ff5a5a}
+.c38s .lp b{color:#fff}
+.c38s .bp b{color:#fff}.c38s .bp u{margin-left:auto;text-decoration:none;font-size:10px;font-weight:800;color:#8ff0a8}
+/* サブ画面の見出し */
+.c38t{display:flex;align-items:center;gap:8px;height:24px}
+.c38t button{width:30px;height:24px;border-radius:4px;border:1px solid rgba(160,240,220,.45);background:#123040;display:grid;place-items:center}
+.c38t svg{width:14px;height:14px;fill:#bff4ea}
+.c38t b{font-size:13px;color:#fff}
+/* 技の一覧 */
+.c38l{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:2px 1px;scrollbar-width:none}
+.c38l::-webkit-scrollbar{display:none}
+.c38l .r{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 9px;border-radius:4px;text-align:left;color:#fff;cursor:pointer;
+ border:1px solid rgba(120,200,220,.38);background:linear-gradient(180deg,rgba(32,70,96,.85),rgba(12,30,48,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .08s,filter .08s}
+.c38l .r:active{transform:scale(.985);filter:brightness(1.25)}
+.c38l .r:disabled{opacity:.42;filter:saturate(.3);cursor:default}
+.c38l .r .hx20.el{flex:none}
+.c38l .r>img{width:30px;height:30px;image-rendering:pixelated;flex:none}
+.c38l .r .n{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:.02em}
+.c38l .r .n em{font-style:normal;font-size:10px;padding:0 5px;border-radius:2px;background:#e8b030;color:#2a1600}
+.c38l .r .n small{font-size:10px;color:#ffe27a}
+.c38l .r .n small.d{flex-basis:100%;color:#9fb4c8;font-weight:600}
+.c38l .r .c{flex:none;display:flex;flex-direction:column;align-items:flex-end;font:800 16px/1 var(--num,inherit);color:#fff}
+.c38l .r .c small{font-size:9px;color:#9fe8d8;margin-right:2px}
+.c38l .r .c .lpc{color:#ffb8c8;font-size:10px;margin-top:2px}
+.c38l .r.ng .c{color:#ff8a8a}
+.c38l .r .inf{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:italic 900 14px/1 Georgia,serif;color:#fff;background:radial-gradient(circle at 35% 30%,#7af0b0,#1a9a5a);border:1px solid #c8ffe0}
+/* 下の段：戻る・道具・交代 */
+.c38f{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.c38f button{height:32px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:4px;border:1px solid rgba(160,240,220,.45);background:linear-gradient(180deg,#1e5a52,#0e2e30);color:#e8fff8;font-size:12px;font-weight:800}
+.c38f button svg{width:15px;height:15px;fill:currentColor}
+.c38f button:disabled{opacity:.35}
+
+/* ==================== 戦闘：下の帯（戻る・AUTO・リピート） ==================== */
+/* ver0.49：左端に小さな「戻る」、AUTO は低く小さい濃紺の札（金の縁・再生の印）。入っている AUTO だけ金に光る */
+#app.v38[data-sc="battle"] #bbar.b38{position:absolute;z-index:6;left:max(8px,var(--sal,0px));right:max(8px,var(--sar,0px));bottom:calc(var(--sab,0px) + 6px);width:auto !important;transform:none !important;display:grid !important;grid-template-columns:44px 1.12fr 1.12fr .9fr !important;gap:5px !important;margin:0 !important;padding:0 !important}
+#app.v38 #bbar.b38 button{position:relative;height:36px;border-radius:6px;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"M PLUS 1p",sans-serif !important;font-weight:900;font-size:12px;line-height:1.05;letter-spacing:.02em;overflow:hidden}
+#app.v38 #bbar.b38 button small{display:block;font-family:"M PLUS 1p",sans-serif !important;font-size:8.5px;font-weight:800;margin-top:1px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#app.v38 #bbar.b38 .bk{border:1px solid rgba(160,240,220,.55);background:linear-gradient(180deg,#1e5a52,#0e2e30);color:#e8fff8;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(0,0,0,.5)}
+#app.v38 #bbar.b38 .bk svg{width:16px;height:16px;fill:currentColor}
+#app.v38 #bbar.b38 .bk small{font-size:9px;color:#bfeee2}
+#app.v38 #bbar.b38 .bk:disabled{opacity:.3}
+#app.v38 #bbar.b38 .au{flex-direction:row;gap:6px;justify-content:flex-start;padding:0 8px;border:1px solid #c9a44e;background:linear-gradient(180deg,#24305a 0%,#141c3a 55%,#0b1026 100%);color:#fff2c4;box-shadow:inset 0 1px 0 rgba(255,236,170,.35),inset 0 0 0 1px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.55);text-shadow:0 1px 0 #000}
+#app.v38 #bbar.b38 .au .ai{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff3c0,#d9a63c 60%,#7a5410);box-shadow:0 0 0 1px #3a2600}
+#app.v38 #bbar.b38 .au .ai svg{width:11px;height:11px;fill:#2a1600}
+#app.v38 #bbar.b38 .au .t{display:flex;align-items:baseline;gap:3px;line-height:1}
+#app.v38 #bbar.b38 .au .lt{font-family:"Jost","M PLUS 1p",sans-serif;font-style:italic;font-weight:700;font-size:14px;letter-spacing:.05em;color:#ffe08a}
+#app.v38 #bbar.b38 .au .t b{font-size:11px;color:#fff}
+#app.v38 #bbar.b38 .au small{position:absolute;left:36px;right:4px;bottom:3px;text-align:left;color:#b8c0e0;font-size:8px}
+#app.v38 #bbar.b38 .au .t{margin-top:-9px}
+#app.v38 #bbar.b38 .au.f{border-color:#e08a5a}#app.v38 #bbar.b38 .au.f .lt{color:#ffb88a}
+#app.v38 #bbar.b38 .au.on{border-color:#fff1c2;background:linear-gradient(180deg,#fff6c8,#ffd34a 55%,#e09a10);color:#2a1600;text-shadow:0 1px 0 rgba(255,250,225,.7);box-shadow:0 0 12px rgba(255,214,90,.9);animation:pulse .8s infinite alternate}
+#app.v38 #bbar.b38 .au.on .lt{color:#5a2a00}#app.v38 #bbar.b38 .au.on .t b{color:#2a1600}#app.v38 #bbar.b38 .au.on small{color:#4a2c00}
+#app.v38 #bbar.b38 .au.on .ai{background:radial-gradient(circle at 40% 35%,#3a2a10,#1a0e00)}#app.v38 #bbar.b38 .au.on .ai svg{fill:#ffe08a}
+#app.v38 #bbar.b38 .au.on::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%);animation:shn49 1.6s ease-in-out infinite}
+#app.v38 #bbar.b38 .rp{border:1px solid #ffb880;background:linear-gradient(180deg,#9a4a18,#5a2408 60%,#3a1404);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,220,180,.35),0 2px 0 rgba(0,0,0,.55)}
+#app.v38 #bbar.b38 .rp small{color:#ffe0c8}#app.v38 #bbar.b38 .rp:disabled{opacity:.42;filter:saturate(.3)}
+@keyframes shn49{0%,40%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ==================== 戦闘：上の帯（行動順） ==================== */
+
+/* ==================== 戦闘：味方の HP（常に表示・瀕死・気絶） ==================== */
+/* 味方の HP・BP はターンの始めだけ（.hl39 は js/v38/battle-ui.js の hlShow が付ける） */
+#app.v38.v25[data-sc="battle"] #hl24,#app.v38.v25[data-sc="battle"]:not(.hl25) #hl24{opacity:0;pointer-events:none;transition:opacity .35s ease}
+#app.v38.v25.hl39[data-sc="battle"] #hl24{opacity:1;transition:opacity .15s ease}
+#app.v38.v25.hl39[data-sc="battle"] #hl24 .hl{pointer-events:auto}
+#hl24 .hl.dy38 .v{filter:drop-shadow(0 0 3px rgba(255,60,60,.95)) hue-rotate(-30deg) saturate(1.6);animation:dy38 .7s ease-in-out infinite alternate}
+@keyframes dy38{from{opacity:.75}to{opacity:1}}
+#hl24 .hl[data-lp]:not([data-lp=""])::after{content:attr(data-lp);display:block;margin-top:1px;padding:0 5px;border-radius:3px;font:800 11px/15px var(--num,inherit);color:#ffd0d8;background:rgba(80,10,24,.85);border:1px solid #ff8aa0}
+#hl24 .hl[data-z="z"]::after{color:#888;background:rgba(20,20,24,.85);border-color:#555}
+
+/* ==================== 連続戦闘：次の戦闘への移行 ==================== */
+#wv38{position:absolute;inset:0;z-index:40;pointer-events:none;display:none}
+#wv38.on{display:block}
+#wv38 .bg{position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,8,20,0) 0%,rgba(4,8,20,.96) 18%,rgba(10,20,44,.98) 50%,rgba(4,8,20,.96) 82%,rgba(4,8,20,0) 100%);transform:translateX(-110%);animation:wv38a .45s var(--ez38) forwards}
+#wv38 .tx{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;color:#fff;opacity:0;animation:wv38t .4s .18s var(--ez38) forwards}
+#wv38 .tx small{display:block;font-size:12px;color:#9fd8ff;letter-spacing:.1em}
+#wv38 .tx b{display:block;font:italic 800 34px/1.1 "Jost","Barlow Condensed",sans-serif;letter-spacing:.08em;text-shadow:0 0 14px rgba(120,200,255,.8),2px 2px 0 #000}
+#wv38 .tx b em{font-style:italic;color:#ffe27a}#wv38 .tx b i{font-size:20px;color:#9fb4d8}
+#wv38 .tx span{display:inline-block;margin-top:6px;padding:2px 12px;font:italic 800 14px/20px "Jost",sans-serif;letter-spacing:.12em;color:#2a1600;background:linear-gradient(90deg,#ffd34a,#fff3b0,#ffd34a)}
+#wv38 .tx p{margin:10px 16px 0;font-size:11px;color:#cfe0ff;line-height:1.6}
+#wv38.out .bg{animation:wv38b .5s var(--ez38) forwards}#wv38.out .tx{animation:wv38o .3s ease forwards}
+@keyframes wv38a{to{transform:translateX(0)}}@keyframes wv38b{from{transform:translateX(0)}to{transform:translateX(110%)}}
+@keyframes wv38t{from{opacity:0;transform:translate(30px,-50%)}to{opacity:1;transform:translate(0,-50%)}}@keyframes wv38o{to{opacity:0;transform:translate(-30px,-50%)}}
+
+/* ==================== キャラ詳細：能力（7 能力値）。説明はタップで（#h38） ==================== */
+.ctabs.t38{display:grid !important;grid-template-columns:repeat(4,1fr) !important}
+.st38{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.st38 button{font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st38 button:active{filter:brightness(1.35)}
+.st38 .q{flex:none;margin-left:auto;width:15px;height:15px;border-radius:50%;border:1px solid rgba(160,200,255,.6);position:relative;opacity:.8}
+.st38 .q::after{content:'i';position:absolute;inset:0;display:grid;place-items:center;font:italic 800 10px/1 Georgia,serif;color:#bfe0ff}
+.st38 .w{display:flex;align-items:baseline;gap:8px;padding:6px 8px;border-radius:4px;background:rgba(16,20,48,.6);border:1px solid #3a4068}
+.st38 .w b{font-size:14px;color:#fff1c2}.st38 .w b small{font-size:11px;color:#cfd4f2;font-weight:600}.st38 .w>small{font-size:10px;color:#9aa4c8}
+.st38 .lb{display:grid;grid-template-columns:.7fr 2fr;gap:4px}
+.st38 .lb button{display:flex;align-items:baseline;gap:6px;padding:6px 8px;border-radius:4px;background:rgba(16,20,48,.6);border:1px solid #3a4068}
+.st38 .lb em{font:italic 800 11px/1 inherit;color:#9fe8d8}.st38 .lb b{font:800 15px/1 var(--num,inherit);color:#fff}.st38 .lb b small{font-size:9px;color:#9aa4c8;margin-left:2px}
+.st38 .g7{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
+.st38 .g7 .r{display:flex;align-items:baseline;justify-content:space-between;min-height:34px;padding:6px 8px;border-radius:4px;background:rgba(16,20,48,.55);border:1px solid #2c3260}
+.st38 .g7 .r.wp{border-color:rgba(255,214,90,.55)}
+.st38 .g7 .r span{font-size:13px;color:#cfd4f2}.st38 .g7 .r span i{font-style:normal;display:inline-block;width:15px;margin-right:5px;text-align:center;font-size:10px;font-weight:800;border-radius:3px;background:rgba(255,255,255,.12)}
+.st38 .g7 .r b{font:800 16px/1 var(--num,inherit);color:#fff}
+.cst .sr,.cst .cpw{cursor:pointer}
+/* アビリティ：名前と段階だけ。タップで効果を開く */
+.rsab.x38{cursor:pointer}
+.rsab.x38 ul,.rsab.x38 .nx,.rsab.x38 .src{display:none}
+.rsab.x38.open ul{display:block}.rsab.x38.open .nx,.rsab.x38.open .src{display:block}
+.rsab.x38 .h .ar{flex:none;width:7px;height:7px;margin-left:8px;border-right:2px solid #ffb86b;border-bottom:2px solid #ffb86b;transform:rotate(45deg);transition:transform .15s}
+.rsab.x38.open .h .ar{transform:rotate(225deg)}
+.rsab.x38 .h em{margin-left:auto}
+/* 吹き出し */
+#h38{position:absolute;inset:0;z-index:60}
+#h38 .c{position:absolute;left:12px;right:12px;top:40%;padding:10px 12px;border-radius:8px;border:1px solid #9fd0ff;background:linear-gradient(180deg,rgba(22,34,72,.98),rgba(8,12,30,.98));box-shadow:0 8px 24px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18);animation:h38 .16s ease-out}
+@keyframes h38{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#h38 .hd{display:flex;align-items:baseline;gap:8px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(160,200,255,.3)}
+#h38 .hd b{font-size:15px;color:#fff1c2}#h38 .hd strong{font:800 18px/1 var(--num,inherit);color:#fff}
+#h38 .hd em{margin-left:auto;font-style:normal;font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(255,214,90,.18);color:#ffe27a}
+#h38 ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.6;color:#e6ecff}
+#h38 small{display:block;margin-top:6px;font-size:11px;color:#9aa4c8}
+
+/* ==================== スマホの小さい画面 ==================== */
+@media (max-height:700px){.c38l .r{min-height:38px}.c38h{min-height:34px}.c38h .fc{width:34px;height:34px}}
+@media (max-width:360px){.c38l .r .n{font-size:14px}}
+
+/* ===== ver0.39 対象の弱点・耐性：弱点は赤く、耐性は青く光る（見つけたものだけ） ===== */
+#app.v38 .b22tg .wk span:not(.q) u{display:none}
+#app.v38 .b22tg .wk span.w i,#app.v38 .b22tg .wk span.tm i{color:#fff;background:linear-gradient(180deg,#ff8a8a,#d21e34);text-shadow:0 1px 0 #600}
+#app.v38 .b22tg .wk span.w,#app.v38 .b22tg .wk span.tm{filter:drop-shadow(0 0 3px #ff3048) drop-shadow(0 0 1px #ff8090);animation:wk39 1.1s ease-in-out infinite alternate}
+#app.v38 .b22tg .wk span.r i{color:#fff;background:linear-gradient(180deg,#8ad0ff,#1e5ad2);text-shadow:0 1px 0 #002060}
+#app.v38 .b22tg .wk span.r{filter:drop-shadow(0 0 3px #3090ff) drop-shadow(0 0 1px #90c8ff)}
+@keyframes wk39{from{filter:drop-shadow(0 0 2px #ff3048)}to{filter:drop-shadow(0 0 5px #ff3048) drop-shadow(0 0 1px #ffb0b8)}}
+
+/* ===== ver0.39 コマンド選択：選んだ（選ぶ）コマンドに指のカーソル。.pk は js/rs/ui.js が付ける ===== */
+.c38l .r{padding-left:26px}
+.c38l .r.pk{border-color:#8ff4ff;background:linear-gradient(180deg,rgba(40,120,150,.9),rgba(14,50,72,.92));box-shadow:0 0 10px rgba(110,230,255,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.c38l .r.pk::before{content:'';position:absolute;left:2px;top:50%;width:22px;height:15px;margin-top:-8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11' shape-rendering='crispEdges'%3E%3Crect x='5' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='6' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='7' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='8' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='9' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='10' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='11' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='12' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='13' y='0' width='1' height='1' fill='%231a1020'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%231a1020'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='8' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='9' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='10' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='11' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='12' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='13' y='1' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='14' y='1' width='1' height='1' fill='%231a1020'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%231a1020'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%231a1020'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='10' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='11' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='12' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='13' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='14' y='2' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='15' y='2' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='10' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='11' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='12' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='13' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%231a1020'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='10' y='4' width='1' height='1' fill='%231a1020'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%231a1020'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%231a1020'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%231a1020'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%231a1020'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%231a1020'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%231a1020'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%231a1020'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%231a1020'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23c8b49c'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23fff6e8'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%231a1020'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%231a1020'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23c8b49c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23c8b49c'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23c8b49c'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23c8b49c'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23c8b49c'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%231a1020'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%231a1020'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%231a1020'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%231a1020'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%231a1020'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%231a1020'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6));animation:pk39 .5s ease-in-out infinite alternate;z-index:1}
+@keyframes pk39{from{translate:-2px 0}to{translate:1px 0}}
+
+/* ===== ver0.39 技Lv（熟練を統合）：数字＋次の Lv までのゲージ ===== */
+.sklv{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.sklv b{font-weight:800;color:#ffe27a}
+.sklv i{display:inline-block;width:46px;height:5px;border-radius:3px;background:linear-gradient(90deg,#ffd34a var(--r),rgba(255,255,255,.14) var(--r))}
+.rsrow .how{margin-left:10px;color:#9aa2c4}
+
+/* ===== ver0.39 技Lv（熟練を統合）：数字＋次の Lv までのゲージ ===== */
+.sklv{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.sklv b{font-weight:800;color:#ffe27a}
+.sklv i{display:inline-block;width:46px;height:5px;border-radius:3px;background:linear-gradient(90deg,#ffd34a var(--r),rgba(255,255,255,.14) var(--r))}
+.rsrow .how{margin-left:10px;color:#9aa2c4}
+
+/* ===== ver0.39 編成カード：並び番号と属性の球体を削除。残りの星ポイントがあるときだけ小さな札 ===== */
+
+/* ver0.40 指のある行は「もう 1 回タップで決定」：枠がゆっくり明滅 */
+.c38l .r.pk{animation:pkr40 .9s ease-in-out infinite alternate}
+@keyframes pkr40{from{box-shadow:0 0 6px rgba(110,230,255,.25),inset 0 1px 0 rgba(255,255,255,.25)}to{box-shadow:0 0 14px rgba(110,230,255,.6),inset 0 1px 0 rgba(255,255,255,.25)}}
+
+/* ver0.41 キャラ詳細のタブ 4 つ（能力・アビリティ・技・術・星臨） */
+.ctabs.t38 button{font-size:13px !important;padding-left:2px !important;padding-right:2px !important;white-space:nowrap;letter-spacing:0 !important}
+/* ver0.49：奥義の行（.pk の青い地より後に置く）＝黒金の豪華な札。金の二重の縁・回る光・「奥義」の金箔の札・左に光の帯 */
+.c38l .r.ougi,.c38l .r.ougi.pk{position:relative;overflow:hidden;min-height:50px;border-radius:6px;isolation:isolate;
+ background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,220,120,.07) 14px 15px),linear-gradient(90deg,rgba(255,200,80,.25),transparent 45%),linear-gradient(180deg,#3a2408 0%,#1a0e02 55%,#2a1804 100%);
+ border:2px solid #ffe27a;box-shadow:inset 0 0 0 1px #2a1600,inset 0 0 0 2px #b07a18,inset 0 0 14px rgba(255,190,60,.45),inset 0 2px 0 rgba(255,240,190,.5)}
+.c38l .r.ougi::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,240,190,.55) 47%,rgba(255,255,255,.9) 50%,rgba(255,240,190,.55) 53%,transparent 70%);transform:translateX(-120%);animation:ogs49 2.2s ease-in-out infinite;pointer-events:none}
+.c38l .r.ougi .n{color:#fff3c4;font-size:17px;letter-spacing:.06em;text-shadow:0 0 6px rgba(255,190,60,.9),0 1px 0 #000}
+.c38l .r.ougi .n em{display:inline-block;margin-right:7px;padding:2px 6px;border-radius:2px;font-style:normal;font-size:11px;letter-spacing:.15em;color:#3a1c00;background:linear-gradient(180deg,#fffbe0,#ffd34a 50%,#c08010);box-shadow:0 0 0 1px #5a3400,0 0 8px rgba(255,214,90,.8);text-shadow:none;vertical-align:2px}
+.c38l .r.ougi.pk{border-color:#fff6c8;box-shadow:inset 0 0 0 1px #2a1600,inset 0 0 0 3px #e0a020,inset 0 0 22px rgba(255,214,90,.7),inset 0 2px 0 rgba(255,240,190,.6)}
+.c38l .r.ougi:disabled{animation:none}.c38l .r.ougi:disabled::after{display:none}
+@keyframes ogs49{0%,35%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ver0.68：下の帯の字が細い画面で縦に割れないように */
+#app.v38 #bbar.b38 .au{padding:0 5px;gap:4px}#app.v38 #bbar.b38 .au .t{white-space:nowrap}#app.v38 #bbar.b38 .au small{left:29px}#app.v38 #bbar.b38 .rp{white-space:nowrap}
+@media (max-width:400px){#app.v38 #bbar.b38 .au .lt{font-size:12px;letter-spacing:0}#app.v38 #bbar.b38 .au .t b{font-size:10.5px}#app.v38 #bbar.b38 .au .ai{width:17px;height:17px}#app.v38 #bbar.b38 .au small{left:25px;font-size:7.5px}}

@@ -1,0 +1,97 @@
+/* ===== 技・術の表示（ver0.43）：属性の六角マーク・消費（BP／LP）・技の詳細の窓（js/rs/ui.js の elStack・costHTML・info と対） ===== */
+/* 属性の六角マーク：暗い金属の六角形に銀の文字。弱点＝赤く光る、耐性＝青く光る（光が切り抜かれないよう、形は疑似要素で描く） */
+.els43{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.els43.two{margin:-4px 0}
+.hx43{--ring:linear-gradient(180deg,#c8ccd8,#5a6070);--in:radial-gradient(circle at 50% 30%,#4a505e,#1a1d26 75%);
+ position:relative;isolation:isolate;display:inline-grid;place-items:center;width:28px;height:31px;font-style:normal;font:900 13px/1 var(--cmd,serif);color:#eef0f8;text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.9)}
+.hx43::before,.hx43::after{content:'';position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hx43::after{inset:0;background:var(--ring);z-index:-2}
+.hx43::before{inset:2px;background:var(--in);z-index:-1}
+.els43.two .hx43{width:24px;height:27px;font-size:11px}
+.hx43.wk{--ring:linear-gradient(180deg,#ffd0c8,#ff3040);--in:radial-gradient(circle at 50% 35%,#ff7a6a,#8a0c18 80%);color:#fff;filter:drop-shadow(0 0 3px #ff2a3a) drop-shadow(0 0 7px #ff2a3a);animation:hx43w .9s ease-in-out infinite alternate}
+.hx43.rs{--ring:linear-gradient(180deg,#d0e8ff,#3090ff);--in:radial-gradient(circle at 50% 35%,#7ac0ff,#0c2a8a 80%);color:#fff;filter:drop-shadow(0 0 3px #3090ff) drop-shadow(0 0 7px #3090ff)}
+@keyframes hx43w{from{filter:drop-shadow(0 0 2px #ff2a3a) drop-shadow(0 0 4px #ff2a3a)}to{filter:drop-shadow(0 0 4px #ff2a3a) drop-shadow(0 0 10px #ff6070)}}
+.sk41 .hx43,.ski43 .hx43{width:22px;height:25px;font-size:11px}
+/* 消費：「BP　6」を右寄せ。足りない数字は赤。LP は下の行 */
+.c43{flex:none;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1px;min-width:56px;margin-left:auto}
+.c43>span{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.c43 em{font-style:normal;font:700 13px/1.1 var(--cmd,serif);color:#e8d8a0;letter-spacing:.04em}
+.c43 b{font:700 19px/1.1 var(--cmd,serif);color:#fff;text-shadow:0 1px 0 #000}
+.c43 b.ng{color:#ff4a4a}
+.c43 b.tx{font-size:13px;color:#cfd3f5}
+.c38l .r .c43{margin-right:4px}
+/* コマンド欄の行：属性マークの幅をそろえる */
+.c38l .r .els43{width:30px}
+/* 技の詳細の窓（参考：ロマサガRS の技の詳細） */
+.ski43{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:6px;border:1px solid #8a7a58;
+ background:linear-gradient(180deg,rgba(58,50,40,.96),rgba(30,26,22,.97));box-shadow:inset 0 0 0 1px #000}
+.ski43 .top{display:flex;gap:12px;align-items:stretch}
+.ski43 .top .ski{width:88px;height:88px;border-width:3px;border-radius:7px}
+.ski43 .top .ski svg{width:64px;height:64px}
+.ski43 .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ski43 .t{display:flex;align-items:center;gap:6px}
+.ski43 .t b{flex:1;min-width:0;font:700 21px/1.2 var(--cmd,serif);color:#fff;text-shadow:0 1px 0 #000}
+.ski43 .els{display:flex;gap:2px}
+.ski43 .g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ski43 .g>div{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;border-radius:7px;border:1px solid #7a6a4a;background:linear-gradient(180deg,#2a2620,#1a1712)}
+.ski43 .g>div.two{grid-column:1/-1}
+.ski43 .g .two span{flex:1;display:flex;justify-content:space-between;align-items:center}
+.ski43 .g .two>i{width:1px;height:20px;margin:0 12px;background:#7a6a4a}
+.ski43 .g em{font-style:normal;font:700 15px/1.2 var(--cmd,serif);color:#f0dca0}
+.ski43 .g b{font:700 19px/1.2 var(--cmd,serif);color:#fff}
+.ski43 .dsc{padding:8px 10px;border-radius:6px;border:1px solid #6a5a40;background:rgba(10,8,6,.55);min-height:64px}
+.ski43 .dsc p{margin:0 0 4px;font-size:13px;line-height:1.55;color:#f4efe6}
+.ski43 .dsc p.tgs{font-weight:700}
+.ski43 .dsc p.sub{font-size:11px;color:#c8bfa8}
+.ski43 .dsc b.w{color:#ff7a7a}.ski43 .dsc b.r{color:#7ab8ff}
+/* アビリティ（ver0.44）：一覧は名前と段階だけ、タップで別の窓（js/rs/ui.js abInfo） */
+.rsab.a44{cursor:pointer}.rsab.a44:active{filter:brightness(1.25)}
+.rsab.a44 .ar44{font-style:normal;font-size:20px;line-height:1;color:#ffb86b;margin-left:6px}
+.ab44 .abh{display:flex;align-items:center;gap:8px}
+.ab44 .abh .n{font-style:normal;width:24px;height:24px;border-radius:50%;background:#ffb86b;color:#2a1400;font-size:13px;font-weight:800;display:grid;place-items:center}
+.ab44 .abh b{flex:1;font:700 20px/1.3 var(--cmd,serif);color:#fff}
+.ab44 .abh em{font-style:normal;font-size:13px;color:#ffb86b}
+.ab44 .dsc ul{margin:0;padding-left:1.2em;color:#f4efe6;font-size:13px;line-height:1.7}
+
+/* ver0.45 アビリティの詳細：次の段階・段階Ⅲの固有名の特殊効果【…】 */
+.ab44 .nx45{margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,184,107,.35)}
+.ab44 .nx45 em{font-style:normal;font-size:11px;color:#ffb86b;letter-spacing:.1em}
+.ab44 .nx45 ul{color:#cfc8bc;font-size:12px}
+.ab44 .sp45{margin-top:10px;padding:8px 10px 9px;border-radius:10px;background:linear-gradient(90deg,rgba(40,120,70,.28),rgba(20,60,40,.12));border:1px solid rgba(110,240,160,.45);opacity:.6}
+.ab44 .sp45.on{opacity:1;box-shadow:0 0 12px rgba(80,255,150,.18) inset}
+.ab44 .sp45 .t{display:flex;align-items:center;gap:8px;font-size:15px}
+.ab44 .sp45 .t em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:4px;background:#2c8a52;color:#eafff0;letter-spacing:.08em}
+.ab44 .sp45 .t small{margin-left:auto;font-size:11px;color:#9cb8a8}
+.ab44 .sp45 p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#eafff0}
+.sk41.tapi{cursor:pointer}.sk41.tapi:active{filter:brightness(1.2)}
+
+/* ver0.45 属性の六角の印を 1 つの質感に：技・術の印（.hx43）・戦闘の帯・属性耐性の印（.elh）で、
+   暗い金属の枠＋濃い紺の中＋毛筆の属性文字（文字は属性の色＝ELN43）。弱点は赤・耐性は青に光る（中の色を変え、文字は白） */
+.hx43{--ring:linear-gradient(160deg,#c9ced8,#5a6070 45%,#2b2f3b 55%,#9aa0ae);--in:radial-gradient(circle at 50% 30%,#3a3f52,#10121c 70%);
+ font:400 15px/1 "Yuji Boku","Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--c,#e8ecf6);text-shadow:0 0 4px color-mix(in srgb,var(--c,#fff) 55%,transparent),0 1px 0 #000}
+.hx43.wk,.hx43.rs{color:#fff;text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.8)}
+.sk41 .hx43,.ski43 .hx43{font-size:13px}
+.els43.two .hx43{font-size:12px}
+.elh b{color:var(--c,#e8ecf6)!important;text-shadow:0 0 4px color-mix(in srgb,var(--c,#fff) 55%,transparent),0 1px 0 #000}
+/* 戦闘の上の帯：古い帯の六角（css/v22・v25・v38 の .wk span i）を、同じ質感の .hx43 に置き換える */
+#app .b22tg .wk span i.hx43{width:19px;height:21px;background:none!important;clip-path:none!important;font-size:11px;font-weight:400;color:var(--c);opacity:1}
+#app .b22tg .wk span i.hx43.wk,#app .b22tg .wk span i.hx43.rs{color:#fff}
+.elh.e0 b{--c:#ff7e9a}.elh.e1 b{--c:#ffb450}.elh.e2 b{--c:#7cf0a8}.elh.e3 b{--c:#ff6a32}.elh.e4 b{--c:#6fd8ff}.elh.e5 b{--c:#ffe14a}.elh.e6 b{--c:#fff2b8}.elh.e7 b{--c:#c08cff}
+#app .b22tg .wk{gap:2px}#app .b22tg .wk span:not(.q){width:20px}
+#app .b22tg .wk span i.hx43{filter:none!important;animation:none!important}
+
+/* ver0.47 技・術の練達（js/rs/mastery.js html）：3 段階の効果と「練達する」 */
+.ms47{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,214,120,.35)}
+.ms47 .mh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ms47 .mh b{font:800 14px/1 var(--cmd,serif);color:#ffd88a}.ms47 .mh em{margin-left:auto;font-style:normal;font-size:12px;color:#ffd88a}
+.ms47 .st{display:inline-flex;gap:3px}.ms47 .st i{width:10px;height:10px;transform:rotate(45deg);border:1px solid #c9a24a;background:#2a2410}.ms47 .st i.on{background:linear-gradient(135deg,#fff3c0,#e0a830)}
+.ms47 .ml{display:flex;gap:8px;padding:5px 0;border-top:1px dashed rgba(255,255,255,.1);opacity:.55}
+.ms47 .ml.on{opacity:1}.ms47 .ml.nx{opacity:.85}
+.ms47 .ml>i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#2a1800;background:#7a6a40}
+.ms47 .ml.on>i{background:linear-gradient(#fff0b0,#e0a830)}
+.ms47 .ml ul{margin:0;padding-left:1.1em;font-size:12.5px;line-height:1.6;color:#f2ede2}
+.ms47 .tbtn{margin-top:8px}.ms47 .tbtn small{display:block;font-size:11px;font-weight:700}
+.sk41 .rank.ms b{font-family:"Noto Serif",serif;font-weight:900}
+/* 長い説明も入るように、詳細の窓は縦にスクロールできる */
+#ov .ski43{max-height:72vh;overflow-y:auto}
+.ms47 li .kw{display:inline!important}

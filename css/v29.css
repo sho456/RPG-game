@@ -1,0 +1,23 @@
+/* ===== ver0.29 呼称チップ／ver0.30 図鑑のキャラクタービューア ===== */
+/* 呼称・分類のチップ（TERMS） */
+.tm29{display:inline-block;font-style:normal;font-size:10px;line-height:15px;padding:0 6px;border-radius:8px;margin:0 4px;white-space:nowrap;vertical-align:middle;border:1px solid rgba(255,255,255,.25);background:rgba(20,26,70,.8);color:#cfd6ff}
+.tm29.c-playable{background:#123a5a;border-color:#5ab8e8;color:#bfe8ff}
+.tm29.c-normal{background:#2a2a3e;border-color:#6a6a8a;color:#d0d0e4}
+.tm29.c-mid{background:#4a2a10;border-color:#e0a040;color:#ffd9a0}
+.tm29.c-big{background:#5a0c1e;border-color:#ff5a74;color:#ffd0da;font-weight:700}
+.tm29.s-phys{background:#3a2010;border-color:#d08a4a;color:#ffd8b0}
+.tm29.s-mag{background:#201a4a;border-color:#8a7aff;color:#d8d0ff}
+.tm29.s-seirin{background:#3a3010;border-color:#f3d27a;color:#ffe9a0}
+.tm29.s-passive{background:#2a1a3a;border-color:#b08ad8;color:#e8d8ff}
+.tm29.e-weapon{border-color:#ff9a6a;color:#ffd0b8}.tm29.e-armor{border-color:#6ab8ff;color:#cfe8ff}.tm29.e-cloth{border-color:#7ad8a0;color:#d0ffe0}.tm29.e-acc{border-color:#f3d27a;color:#ffe9a0}
+.zdn .tm29{margin-left:6px}
+.zsk .tm29{grid-area:auto;justify-self:start;font-size:9px;line-height:13px;margin:0 0 0 4px}
+.zsh{font-size:11px;color:#f3d27a;margin:8px 2px 3px;letter-spacing:.08em;border-left:3px solid #c9a24a;padding-left:6px}
+.z29n{color:#9aa4d8;font-size:10px;margin-left:4px}
+/* 一覧：中ボス・大ボスの枠色 */
+.ztile.zc-mid{border-color:#e0a040}.ztile.zc-big{border-color:#ff5a74}
+/* キャラクタービューア（ver0.30：正面・待機・星臨の 3 種。回転・骨格・自動回転は廃止） */
+.zv.z29v{height:clamp(200px,34vh,290px)}
+.zfl{position:absolute;right:6px;bottom:6px;height:24px;padding:0 8px;border-radius:12px;border:1.5px solid #2a8a80;background:linear-gradient(180deg,#1d6b74,#0a3040);color:#fff;font-family:inherit;font-size:10px}
+.zfl b{font-weight:400;color:#ffe9a0}.zfl.on23d{border-color:#ffe27a}
+.zm.z29m button{height:36px;font-size:13px}
